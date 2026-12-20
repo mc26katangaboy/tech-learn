@@ -1,0 +1,65 @@
+ 
+<!DOCTYPE html>
+<html lang="sw">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>HTML Quiz - TechLearn Tanzania</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>TechLearn Tanzania</h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="html.html">HTML Lessons</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>HTML Quiz</h1>
+    <p>Test Your HTML Knowledge</p>
+</section>
+
+<section class="quiz">
+
+    <h2 id="questionNumber">Question 1 of 5</h2>
+
+    <p id="question">Loading question...</p>
+
+    <div class="options" id="options"></div>
+
+    <p id="feedback"></p>
+
+    <button id="nextBtn" onclick="nextQuestion()">
+        Next Question
+    </button>
+
+    <div id="result" style="display:none;">
+
+        <h2>Quiz Completed!</h2>
+
+        <p id="finalScore"></p>
+
+        <p id="message"></p>
+
+        <button onclick="restartQuiz()">
+            Try Again
+        </button>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+

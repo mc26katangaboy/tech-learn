@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Library | TechLearn Tanzania</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--surface:#10182b;--border:#243049;--text:#e8eef8;--muted:#9aa8c0;--cyan:#22d3ee;--violet:#8b5cf6;--green:#12b886}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#15223f 0%,var(--bg) 55%);color:var(--text);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(7,11,22,.85);border-bottom:1px solid var(--border)}
+.nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800}.brand span{color:var(--cyan)}
+.nav-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:#fff}
+.hero{max-width:1100px;margin:0 auto;padding:48px 20px 20px}
+.eyebrow{letter-spacing:.16em;font-size:11px;font-weight:800;color:var(--cyan)}
+h1{font-size:clamp(28px,5vw,44px);margin:10px 0 12px;line-height:1.15}
+.lead{max-width:720px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.filters button{border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 14px;font-weight:700;font-size:12px;cursor:pointer}
+.filters button.active,.filters button:hover{color:#fff;border-color:var(--cyan);background:#123}
+.grid{max-width:1100px;margin:0 auto;padding:10px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,#121a2e,#0d1424);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;min-height:240px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#3b82f6}
+.badge{display:inline-flex;align-self:flex-start;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:#1a2740;color:var(--cyan)}
+.badge.free{color:#7dffc2;background:#103028}.badge.classic{color:#fbbf24;background:#3a2a10}
+.card h3{margin:0;font-size:18px}.meta{font-size:12px;color:var(--muted);font-weight:600}
+.card p{margin:0;font-size:14px;color:#c5d0e2;flex:1}
+.card a.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,var(--violet),#6366f1);color:#fff;font-weight:700;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:28px 16px;border-top:1px solid var(--border);font-size:13px}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="nav">
+    <a class="brand" href="index.html">Tech<span>Learn</span> Library</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="articles.html">Articles</a>
+      <a href="python.html">Python</a>
+      <a href="java.html">Java</a>
+      <a href="cpp.html">C++</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">CURATED READING LIST</div>
+  <h1>The most trusted programming books — from beginner to professional.</h1>
+  <p class="lead">A practical shelf of famous, reliable books and free references used worldwide. Prefer official publisher pages and free legal editions. No pirated PDFs.</p>
+  <div class="filters" id="filters">
+    <button class="active" data-f="all">All</button>
+    <button data-f="python">Python</button>
+    <button data-f="java">Java</button>
+    <button data-f="cpp">C++</button>
+    <button data-f="web">Web / JS</button>
+    <button data-f="classic">Classics</button>
+    <button data-f="free">Free to read</button>
+  </div>
+</section>
+
+<section class="grid" id="grid">
+  <article class="card" data-tags="python free">
+    <span class="badge free">FREE</span>
+    <h3>Think Python (2e)</h3>
+    <div class="meta">Allen B. Downey · Green Tea Press</div>
+    <p>Clear beginner path into Python: variables, functions, OOP and practical exercises. Ideal first serious book after the TechLearn Python course.</p>
+    <a class="btn" href="https://greenteapress.com/wp/think-python-2e/" target="_blank" rel="noopener">Open free edition</a>
+  </article>
+
+  <article class="card" data-tags="python free">
+    <span class="badge free">FREE</span>
+    <h3>Automate the Boring Stuff with Python</h3>
+    <div class="meta">Al Sweigart</div>
+    <p>Practical automation: files, spreadsheets, web scraping and everyday scripts. Turns Python into a daily tool.</p>
+    <a class="btn" href="https://automatetheboringstuff.com/" target="_blank" rel="noopener">Read online free</a>
+  </article>
+
+  <article class="card" data-tags="python classic">
+    <span class="badge classic">CLASSIC</span>
+    <h3>Fluent Python</h3>
+    <div class="meta">Luciano Ramalho · O’Reilly</div>
+    <p>Deep professional Python: data model, functions as objects, concurrency and idiomatic style. Read after the basics feel easy.</p>
+    <a class="btn" href="https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/" target="_blank" rel="noopener">Publisher page</a>
+  </article>
+
+  <article class="card" data-tags="python">
+    <span class="badge">PYTHON</span>
+    <h3>Python Crash Course</h3>
+    <div class="meta">Eric Matthes · No Starch Press</div>
+    <p>Project-heavy beginner-to-intermediate book. Great companion when you want more drills than a video course.</p>
+    <a class="btn" href="https://nostarch.com/python-crash-course-3rd-edition" target="_blank" rel="noopener">Publisher page</a>
+  </article>
+
+  <article class="card" data-tags="web free">
+    <span class="badge free">FREE</span>
+    <h3>Eloquent JavaScript</h3>
+    <div class="meta">Marijn Haverbeke</div>
+    <p>Modern JS from first principles through the browser and Node-style thinking. Free online and excellent for serious beginners.</p>
+    <a class="btn" href="https://eloquentjavascript.net/" target="_blank" rel="noopener">Read free</a>
+  </article>
+
+  <article class="card" data-tags="web free">
+    <span class="badge free">FREE</span>
+    <h3>You Don’t Know JS (book series)</h3>
+    <div class="meta">Kyle Simpson · open on GitHub</div>
+    <p>Deep dive into scopes, closures, types and async. Use when “it works” is no longer enough.</p>
+    <a class="btn" href="https://github.com/getify/You-Dont-Know-JS" target="_blank" rel="noopener">GitHub series</a>
+  </article>
+
+  <article class="card" data-tags="java classic">
+    <span class="badge classic">CLASSIC</span>
+    <h3>Effective Java</h3>
+    <div class="meta">Joshua Bloch · Addison-Wesley</div>
+    <p>The professional Java handbook: objects, generics, enums, concurrency and API design. Read after core syntax is solid.</p>
+    <a class="btn" href="https://www.informit.com/store/effective-java-9780134685991" target="_blank" rel="noopener">Publisher page</a>
+  </article>
+
+  <article class="card" data-tags="java">
+    <span class="badge">JAVA</span>
+    <h3>Head First Java</h3>
+    <div class="meta">Sierra &amp; Bates · O’Reilly</div>
+    <p>Visual, memory-friendly introduction to Java and OOP. Excellent for first-time programmers who learn by pictures and stories.</p>
+    <a class="btn" href="https://www.oreilly.com/library/view/head-first-java/9781491914863/" target="_blank" rel="noopener">Publisher page</a>
+  </article>
+
+  <article class="card" data-tags="java free">
+    <span class="badge free">FREE</span>
+    <h3>Think Java</h3>
+    <div class="meta">Downey &amp; Mayfield · Green Tea Press</div>
+    <p>Free computer-science style path into Java. Strong on problem-solving and clean structure.</p>
+    <a class="btn" href="https://greenteapress.com/wp/think-java-2e/" target="_blank" rel="noopener">Open free edition</a>
+  </article>
+
+  <article class="card" data-tags="cpp classic">
+    <span class="badge classic">CLASSIC</span>
+    <h3>A Tour of C++</h3>
+    <div class="meta">Bjarne Stroustrup</div>
+    <p>Short guided tour by the language designer. Best overview of modern C++ after you know basic syntax.</p>
+    <a class="btn" href="https://www.stroustrup.com/tour2.html" target="_blank" rel="noopener">Author page</a>
+  </article>
+
+  <article class="card" data-tags="cpp classic">
+    <span class="badge classic">CLASSIC</span>
+    <h3>Programming: Principles and Practice Using C++</h3>
+    <div class="meta">Bjarne Stroustrup</div>
+    <p>University-style beginner-to-strong foundation book. Emphasizes design, testing and real programming practice.</p>
+    <a class="btn" href="https://www.stroustrup.com/programming.html" target="_blank" rel="noopener">Author page</a>
+  </article>
+
+  <article class="card" data-tags="cpp">
+    <span class="badge">C++</span>
+    <h3>C++ Primer</h3>
+    <div class="meta">Lippman, Lajoie, Moo</div>
+    <p>Detailed modern C++ reference-style learning path: types, STL, templates and idioms.</p>
+    <a class="btn" href="https://www.informit.com/store/c-plus-plus-primer-9780321714114" target="_blank" rel="noopener">Publisher page</a>
+  </article>
+
+  <article class="card" data-tags="cpp">
+    <span class="badge">C++</span>
+    <h3>Effective Modern C++</h3>
+    <div class="meta">Scott Meyers · O’Reilly</div>
+    <p>Guidelines for C++11/14 and beyond: smart pointers, move semantics, concurrency and clean interfaces.</p>
+    <a class="btn" href="https://www.oreilly.com/library/view/effective-modern-c/9781491908419/" target="_blank" rel="noopener">Publisher page</a>
+  </article>
+
+  <article class="card" data-tags="classic free">
+    <span class="badge free">FREE · CLASSIC</span>
+    <h3>Structure and Interpretation of Computer Programs</h3>
+    <div class="meta">MIT / Abelson &amp; Sussman</div>
+    <p>Legendary CS foundation. Not a language tutorial — a way of thinking about programs, abstraction and interpreters.</p>
+    <a class="btn" href="https://sarabander.github.io/sicp/" target="_blank" rel="noopener">Read free HTML</a>
+  </article>
+
+  <article class="card" data-tags="classic free">
+    <span class="badge free">FREE · HARVARD</span>
+    <h3>CS50 — Introduction to Computer Science</h3>
+    <div class="meta">Harvard University</div>
+    <p>World-famous introductory CS course. Pair the lectures with TechLearn practice to connect theory and code.</p>
+    <a class="btn" href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">Open CS50</a>
+  </article>
+
+  <article class="card" data-tags="classic">
+    <span class="badge classic">CLASSIC</span>
+    <h3>The Pragmatic Programmer</h3>
+    <div class="meta">Thomas &amp; Hunt</div>
+    <p>Professional habits: craftsmanship, debugging mindset, automation and career-long skills beyond any single language.</p>
+    <a class="btn" href="https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/" target="_blank" rel="noopener">Publisher page</a>
+  </article>
+
+  <article class="card" data-tags="classic">
+    <span class="badge classic">CLASSIC</span>
+    <h3>Grokking Algorithms</h3>
+    <div class="meta">Aditya Bhargava · Manning</div>
+    <p>Friendly illustrated intro to algorithms and data structures — perfect after your first language course.</p>
+    <a class="btn" href="https://www.manning.com/books/grokking-algorithms" target="_blank" rel="noopener">Publisher page</a>
+  </article>
+</section>
+
+<footer>
+  TechLearn Tanzania · Official and free legal sources only · Never pay for pirated PDFs
+</footer>
+<script src="site-chrome.js"></script>
+<script>
+(function(){
+  var buttons = document.querySelectorAll('#filters button');
+  var cards = document.querySelectorAll('#grid .card');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-f');
+      cards.forEach(function(card){
+        var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+        var show = f === 'all' || tags.indexOf(f) !== -1;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Python Professional Masterclass — deep mastery path from absolute beginner to professional level.">
+<meta name="theme-color" content="#101a35">
+<title>Python Professional Masterclass | TechLearn Tanzania</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fc;--surface:#fff;--dark:#101a35;--primary:#306998;--accent:#ffd43b;--text:#18233d;--muted:#68758d;--border:#e3e9f3;--green:#12a879}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+.topbar{height:70px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20}
+.brand{font-size:20px;font-weight:800;color:var(--dark)}.brand span{color:var(--primary)}
+.topbar a:last-child{color:var(--primary);font-size:13px;font-weight:700}
+.hero{padding:65px 7%;color:white;background:linear-gradient(110deg,rgba(10,20,50,.97),rgba(48,105,152,.9),rgba(255,212,59,.25)),url("https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=1600&q=85") center/cover}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{color:#ffd43b;font-size:11px;font-weight:800;letter-spacing:2px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:15px 0}
+.hero p{max-width:680px;color:#d4def3;font-size:15px}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-tags span{padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.12);font-size:11px}
+.progress-wrap{background:#fff;border-bottom:1px solid var(--border);padding:17px 5%}
+.progress-inner{max-width:1100px;margin:auto}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;margin-bottom:9px}
+.progress-top span:last-child{color:var(--primary)}
+.progress-track{height:8px;background:#e8edf7;border-radius:20px;overflow:hidden}
+.progress-fill{width:0;height:100%;background:linear-gradient(90deg,#306998,#ffd43b);transition:width .35s}
+#syncStatus{font-size:11px;color:var(--muted);margin-top:10px}
+.layout{max-width:1250px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:28px}
+.sidebar{position:sticky;top:90px;align-self:start;background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;max-height:calc(100vh - 120px);overflow:auto}
+.sidebar h3{font-size:13px;margin:0 0 12px;color:var(--dark)}
+.sidebar nav a{display:block;padding:9px 11px;border-radius:8px;font-size:12.5px;color:var(--muted);margin-bottom:3px;transition:.2s}
+.sidebar nav a:hover,.sidebar nav a.active{background:#eef4ff;color:var(--primary);font-weight:600}
+.main-content{min-width:0}
+.intro-card,.lesson{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:22px}
+.lesson-number{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--primary);margin-bottom:8px}
+.lesson h2{font-size:22px;margin:0 0 14px;color:var(--dark)}
+.lesson h3{font-size:16px;margin:24px 0 10px;color:var(--dark)}
+.lesson h4{font-size:14.5px;margin:18px 0 8px;color:#2a3a55}
+.lesson p,.lesson li{font-size:14.5px;color:#3a4660}
+.lesson ul,.lesson ol{padding-left:22px;margin:10px 0}
+.code{background:#101a35;color:#b9e8d2;border-radius:10px;padding:16px;font-family:ui-monospace,monospace;font-size:13px;overflow-x:auto;margin:14px 0;line-height:1.55;white-space:pre}
+.tip{background:#f0f7ff;border-left:4px solid var(--primary);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:13.5px}
+.warning{background:#fff8f0;border-left:4px solid #e67e22;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:13.5px}
+.exercise{background:#f8fafc;border:1px dashed #c5d0e0;border-radius:10px;padding:16px;margin:18px 0}
+.exercise strong{display:block;margin-bottom:6px;color:var(--dark)}
+.complete-row{border-top:1px solid var(--border);margin-top:22px;padding-top:17px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--green);cursor:pointer}
+.complete-row input{width:19px;height:19px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.footer{background:#101a35;color:#c0cce0;text-align:center;padding:35px 15px;font-size:12px;margin-top:40px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}}
+</style>
+</head>
+<body data-course="python" data-storage-key="techlearn_python_masterclass_progress_v1">
+<header class="topbar">
+  <a class="brand" href="index.html">Tech<span>Learn</span> Tanzania</a>
+  <a href="dashboard.html">← My Dashboard</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">PYTHON PROFESSIONAL MASTERCLASS</div>
+    <h1>Deep mastery path: from first line to professional Python</h1>
+    <p>A rigorous, practice-heavy journey covering core language design, data structures, object-oriented design, modules, testing mindset, data handling, automation and professional habits. Inspired by the depth expected in strong university and industry curricula.</p>
+    <div class="hero-tags">
+      <span>Beginner → Professional</span>
+      <span>14 Chapters</span>
+      <span>Deep lectures + exercises</span>
+      <span>Progress tracking</span>
+    </div>
+  </div>
+</section>
+
+<section class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-top">
+      <span>Your Python progress</span>
+      <span id="progressText">0% completed</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    <div id="syncStatus">Progress is saved on this device and can sync with your account.</div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Course Map</h3>
+    <nav id="sideNav">
+      <a href="#chapter-1">01 • Getting Started</a>
+      <a href="#chapter-2">02 • Variables & Types</a>
+      <a href="#chapter-3">03 • Control Flow</a>
+      <a href="#chapter-4">04 • Functions & Design</a>
+      <a href="#chapter-5">05 • Data Structures</a>
+      <a href="#chapter-6">06 • Strings & Files</a>
+      <a href="#chapter-7">07 • OOP Foundations</a>
+      <a href="#chapter-8">08 • Advanced OOP</a>
+      <a href="#chapter-9">09 • Modules & Packages</a>
+      <a href="#chapter-10">10 • Exceptions & Testing</a>
+      <a href="#chapter-11">11 • Working with Data</a>
+      <a href="#chapter-12">12 • Automation & APIs</a>
+      <a href="#chapter-13">13 • Professional Practices</a>
+      <a href="#chapter-14">14 • Capstone Project</a>
+    </nav>
+  </aside>
+
+  <div class="main-content">
+    <div class="intro-card">
+      <h2>How to study this masterclass</h2>
+      <p>Each chapter is written as a focused lecture. Read carefully, type every example yourself, complete the exercises before moving on, and only mark a chapter complete when you can explain the ideas and apply them without looking at the notes.</p>
+      <p><strong>Learning principle:</strong> Understanding comes from deliberate practice, not passive reading. Treat this course like a serious university module combined with professional apprenticeship.</p>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <section class="lesson" id="chapter-1">
+      <div class="lesson-number">CHAPTER 01 • FOUNDATIONS</div>
+      <h2>Getting Started with Python</h2>
+      <p>Python is a high-level, dynamically typed, multi-paradigm language designed with a strong emphasis on readability. Its design philosophy is captured in “The Zen of Python” (type <code>import this</code> in a Python interpreter).</p>
+
+      <h3>Why Python is widely used</h3>
+      <ul>
+        <li>Clear, consistent syntax that reduces cognitive load</li>
+        <li>Rich standard library and mature package ecosystem (PyPI)</li>
+        <li>Excellent support for scripting, data analysis, web backends, automation and scientific computing</li>
+        <li>Strong community and educational adoption worldwide</li>
+      </ul>
+
+      <h3>The execution model</h3>
+      <p>Python source code is compiled to bytecode, which is then executed by the Python Virtual Machine. You do not usually see the bytecode stage, but understanding that Python is neither purely compiled nor purely interpreted helps explain performance characteristics and tools such as <code>.pyc</code> files.</p>
+
+      <h3>Your first program</h3>
+      <div class="code">print("Habari, TechLearn Tanzania!")
+print(2 + 3)
+print("Learning path: Beginner → Professional")</div>
+
+      <div class="tip"><strong>Professional habit:</strong> Always run code yourself. Reading code is not the same as writing and debugging it.</div>
+
+      <div class="exercise">
+        <strong>Exercise 1.1</strong>
+        <p>Install a current Python version (3.11+ recommended). Create a file <code>intro.py</code> that prints your full name, the current year, and one concrete learning goal for the next 30 days.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 1 as completed</label>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="lesson" id="chapter-2">
+      <div class="lesson-number">CHAPTER 02 • CORE LANGUAGE</div>
+      <h2>Variables, Types and Operators</h2>
+      <p>In Python, variables are names that refer to objects. Objects have a type, identity and value. Assignment binds a name to an object; it does not copy the object unless you explicitly create a new one.</p>
+
+      <h3>Fundamental types</h3>
+      <div class="code">name = "Amina"          # str
+age = 22                # int
+height = 1.68           # float
+is_student = True       # bool
+nothing = None          # NoneType
+
+print(type(name), type(age), type(height))
+print(id(age))          # identity of the object</div>
+
+      <h3>Operators and expressions</h3>
+      <div class="code">a, b = 17, 5
+print(a + b, a - b, a * b, a / b)   # true division
+print(a // b)                      # floor division
+print(a % b)                       # remainder
+print(a ** b)                      # exponentiation
+print(a > b, a == 17, a != b)</div>
+
+      <h4>Truthiness</h4>
+      <p>In boolean contexts, the following are considered false: <code>False</code>, <code>None</code>, <code>0</code>, <code>0.0</code>, empty sequences and empty mappings. Everything else is true. This is powerful but can hide bugs if used carelessly.</p>
+
+      <div class="warning"><strong>Common pitfall:</strong> Using <code>is</code> instead of <code>==</code> for value comparison. <code>is</code> tests identity (same object), not equality of value.</div>
+
+      <div class="exercise">
+        <strong>Exercise 2.1</strong>
+        <p>Write a small program that stores product name, unit price and quantity. Compute total cost, apply a 10% discount if the total exceeds 50,000 TZS, and print a clean receipt.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 2 as completed</label>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="lesson" id="chapter-3">
+      <div class="lesson-number">CHAPTER 03 • CONTROL FLOW</div>
+      <h2>Decisions and Iteration</h2>
+      <p>Control flow determines which statements execute and how many times. Mastery of conditionals and loops is foundational for all later topics.</p>
+
+      <h3>Conditional statements</h3>
+      <div class="code">score = 78
+
+if score >= 80:
+    grade = "A"
+elif score >= 65:
+    grade = "B"
+elif score >= 50:
+    grade = "C"
+else:
+    grade = "F"
+
+print("Grade:", grade)</div>
+
+      <h3>for loops</h3>
+      <p>A <code>for</code> loop iterates over any iterable (list, tuple, string, range, file, etc.). Prefer <code>for</code> when you know the collection in advance.</p>
+      <div class="code">for city in ["Dar es Salaam", "Arusha", "Mwanza"]:
+    print("City:", city)
+
+for i in range(1, 6):
+    print(i, i**2)</div>
+
+      <h3>while loops</h3>
+      <div class="code">n = 1
+while n <= 3:
+    print("Step", n)
+    n += 1</div>
+
+      <div class="tip"><strong>Style note:</strong> Prefer <code>for</code> over <code>while</code> when the number of iterations is known. Use <code>while</code> when the termination condition is data-dependent.</div>
+
+      <div class="exercise">
+        <strong>Exercise 3.1</strong>
+        <p>Write a program that repeatedly asks the user for a number until they enter 0. Then print the count of numbers entered, their sum and their average.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 3 as completed</label>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="lesson" id="chapter-4">
+      <div class="lesson-number">CHAPTER 04 • FUNCTIONS</div>
+      <h2>Functions and Interface Design</h2>
+      <p>Functions are the primary tool for abstraction. A well-designed function has a single clear responsibility, a clear name, and a small, well-documented interface.</p>
+
+      <div class="code">def greet(name: str, language: str = "sw") -> str:
+    """Return a greeting in the requested language."""
+    if language == "sw":
+        return f"Habari, {name}!"
+    return f"Hello, {name}!"
+
+def average(*numbers: float) -> float:
+    if not numbers:
+        raise ValueError("average() requires at least one number")
+    return sum(numbers) / len(numbers)
+
+print(greet("Juma"))
+print(average(10, 20, 30, 40))</div>
+
+      <h3>Design principles</h3>
+      <ul>
+        <li>Prefer pure functions (same input → same output, no hidden side effects) when possible</li>
+        <li>Use keyword arguments for clarity at call sites</li>
+        <li>Keep parameter lists short; consider a small class or dataclass when data grows</li>
+        <li>Document non-obvious behaviour with docstrings</li>
+      </ul>
+
+      <div class="exercise">
+        <strong>Exercise 4.1</strong>
+        <p>Implement <code>celsius_to_fahrenheit</code>, <code>is_even</code>, and <code>max_of_three</code>. Write at least three test cases for each (you may use simple assert statements).</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 4 as completed</label>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="lesson" id="chapter-5">
+      <div class="lesson-number">CHAPTER 05 • DATA STRUCTURES</div>
+      <h2>Lists, Tuples, Dictionaries and Sets</h2>
+      <p>Choosing the right data structure is one of the highest-leverage skills in programming. Each structure has different performance characteristics and expressive power.</p>
+
+      <h3>Lists — ordered, mutable sequences</h3>
+      <div class="code">skills = ["HTML", "CSS", "Python"]
+skills.append("JavaScript")
+skills.insert(1, "Git")
+print(skills[0], skills[-1], skills[1:3])</div>
+
+      <h3>Tuples — ordered, immutable</h3>
+      <p>Use tuples for fixed records, coordinates, or when you want to signal that the collection should not change.</p>
+
+      <h3>Dictionaries — key → value mappings</h3>
+      <div class="code">student = {
+    "name": "Neema",
+    "track": "Python",
+    "level": "Intermediate",
+    "completed": ["Variables", "Functions"]
+}
+print(student["name"])
+print(student.get("email", "not provided"))</div>
+
+      <h3>Sets — unique, unordered</h3>
+      <div class="code">tags = {"web", "data", "web", "ai"}
+print(tags)          # uniqueness
+print("data" in tags) # fast membership</div>
+
+      <div class="exercise">
+        <strong>Exercise 5.1</strong>
+        <p>Build a contact book as a list of dictionaries. Implement functions to add a contact, search by name (case-insensitive), and list all phone numbers.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 5 as completed</label>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section class="lesson" id="chapter-6">
+      <div class="lesson-number">CHAPTER 06 • TEXT & FILES</div>
+      <h2>Strings and File Handling</h2>
+      <p>Text processing and persistent storage are everyday professional tasks.</p>
+
+      <div class="code">message = "  TechLearn Tanzania  "
+print(message.strip().upper())
+print(message.replace("Tanzania", "Africa"))
+print("Learn" in message)
+
+# Preferred way to work with files
+with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("Day 1: Learned Python fundamentals.\n")
+    f.write("Day 2: Practised functions and data structures.\n")
+
+with open("notes.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())</div>
+
+      <div class="tip"><strong>Always</strong> use a <code>with</code> statement for files. It guarantees the file is closed even if an exception occurs.</div>
+
+      <div class="exercise">
+        <strong>Exercise 6.1</strong>
+        <p>Create a simple daily learning log. Allow the user to append a new entry and to display the last five entries from the file.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 6 as completed</label>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section class="lesson" id="chapter-7">
+      <div class="lesson-number">CHAPTER 07 • OBJECT-ORIENTED PROGRAMMING</div>
+      <h2>Classes and Objects</h2>
+      <p>Object-oriented programming models systems as interacting objects that encapsulate state and behaviour. In Python, classes are the primary mechanism for creating new types.</p>
+
+      <div class="code">class Student:
+    def __init__(self, name: str, track: str):
+        self.name = name
+        self.track = track
+        self.completed: list[str] = []
+
+    def complete_chapter(self, chapter: str) -> None:
+        if chapter not in self.completed:
+            self.completed.append(chapter)
+
+    def progress(self) -> int:
+        return len(self.completed)
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.track}) — {self.progress()} chapters"
+
+s = Student("Baraka", "Python")
+s.complete_chapter("Variables")
+s.complete_chapter("Functions")
+print(s)</div>
+
+      <h3>Core concepts</h3>
+      <ul>
+        <li><strong>Encapsulation</strong> — keep internal state private when appropriate; expose a clear public interface</li>
+        <li><strong>Abstraction</strong> — hide complexity behind meaningful method names</li>
+        <li><strong>Identity vs equality</strong> — understand when two objects are the same object versus when they are considered equal</li>
+      </ul>
+
+      <div class="exercise">
+        <strong>Exercise 7.1</strong>
+        <p>Design a <code>BankAccount</code> class with deposit, withdraw and balance methods. Reject negative balances and invalid amounts. Add a transaction history.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 7 as completed</label>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section class="lesson" id="chapter-8">
+      <div class="lesson-number">CHAPTER 08 • ADVANCED OOP</div>
+      <h2>Inheritance, Composition and Design</h2>
+      <p>Inheritance expresses “is-a” relationships. Composition expresses “has-a” relationships. Prefer composition when it leads to simpler, more flexible designs.</p>
+
+      <div class="code">class Person:
+    def __init__(self, name: str):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name: str, track: str):
+        super().__init__(name)
+        self.track = track
+
+    def introduce(self) -> str:
+        return f"I am {self.name}, studying {self.track}."</div>
+
+      <div class="tip"><strong>Design heuristic:</strong> If you find yourself writing deep inheritance hierarchies, stop and consider whether composition or simpler functions would be clearer.</div>
+
+      <div class="exercise">
+        <strong>Exercise 8.1</strong>
+        <p>Model a simple learning platform with <code>Course</code>, <code>Student</code> and <code>Enrollment</code> classes. A student can enroll in multiple courses; a course can have many students.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 8 as completed</label>
+    </section>
+
+    <!-- CHAPTER 9 -->
+    <section class="lesson" id="chapter-9">
+      <div class="lesson-number">CHAPTER 09 • MODULES</div>
+      <h2>Modules, Packages and the Standard Library</h2>
+      <p>Real programs are organised into modules and packages. Python’s standard library is deliberately extensive — learn to reach for it before writing new code.</p>
+
+      <div class="code">import math
+from datetime import datetime, timedelta
+import random
+from collections import Counter
+
+print(math.sqrt(16))
+print(datetime.now().strftime("%Y-%m-%d %H:%M"))
+print(random.choice(["Dar", "Dodoma", "Mbeya"]))
+print(Counter("mississippi"))</div>
+
+      <div class="exercise">
+        <strong>Exercise 9.1</strong>
+        <p>Create a small utility package with modules for temperature conversion and date formatting. Import and use the package from a main script.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 9 as completed</label>
+    </section>
+
+    <!-- CHAPTER 10 -->
+    <section class="lesson" id="chapter-10">
+      <div class="lesson-number">CHAPTER 10 • RELIABILITY</div>
+      <h2>Exceptions, Testing Mindset and Defensive Code</h2>
+      <div class="code">def divide(a: float, b: float) -> float:
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
+
+try:
+    result = divide(10, 0)
+except ValueError as e:
+    print("Handled:", e)</div>
+
+      <p>Write code that fails loudly and clearly when invariants are broken. Use assertions during development and proper exception handling at system boundaries.</p>
+
+      <div class="exercise">
+        <strong>Exercise 10.1</strong>
+        <p>Write a robust input function that keeps asking until the user enters a valid integer in a given range. Raise or return clear errors for invalid input.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 10 as completed</label>
+    </section>
+
+    <!-- CHAPTER 11 -->
+    <section class="lesson" id="chapter-11">
+      <div class="lesson-number">CHAPTER 11 • DATA</div>
+      <h2>Working with Structured Data (CSV, JSON)</h2>
+      <div class="code">import json
+
+data = {
+    "course": "Python Masterclass",
+    "students": 42,
+    "modules": ["Basics", "OOP", "Data"]
+}
+
+text = json.dumps(data, indent=2)
+print(text)
+
+loaded = json.loads(text)
+print(loaded["students"])</div>
+
+      <div class="exercise">
+        <strong>Exercise 11.1</strong>
+        <p>Create a JSON file describing five courses (title, level, hours). Write a script that loads the file and prints a summary report (total hours, average hours, count by level).</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 11 as completed</label>
+    </section>
+
+    <!-- CHAPTER 12 -->
+    <section class="lesson" id="chapter-12">
+      <div class="lesson-number">CHAPTER 12 • REAL WORLD</div>
+      <h2>Automation and Working with APIs</h2>
+      <p>Python is frequently used to glue systems together: renaming files, generating reports, calling HTTP APIs, scheduling tasks.</p>
+
+      <div class="code"># Conceptual pattern for HTTP requests (requires 'requests' package)
+# import requests
+# response = requests.get("https://api.github.com")
+# print(response.status_code)
+# print(response.json())</div>
+
+      <div class="exercise">
+        <strong>Exercise 12.1</strong>
+        <p>Write a script that lists all <code>.txt</code> files in a directory, computes their sizes, and writes a combined summary report.</p>
+      </div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 12 as completed</label>
+    </section>
+
+    <!-- CHAPTER 13 -->
+    <section class="lesson" id="chapter-13">
+      <div class="lesson-number">CHAPTER 13 • CRAFT</div>
+      <h2>Professional Practices</h2>
+      <ul>
+        <li>Readable names and small functions</li>
+        <li>Version control (Git) habits</li>
+        <li>Virtual environments for dependency isolation</li>
+        <li>Basic testing and continuous improvement</li>
+        <li>Reading documentation and source code of libraries you use</li>
+      </ul>
+      <p>Professional code is not only code that works today; it is code that others (including future you) can understand and change safely.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 13 as completed</label>
+    </section>
+
+    <!-- CHAPTER 14 -->
+    <section class="lesson" id="chapter-14">
+      <div class="lesson-number">CHAPTER 14 • CAPSTONE</div>
+      <h2>Final Project — Personal Learning Tracker</h2>
+      <p>Build a command-line application that allows a student to:</p>
+      <ul>
+        <li>Add learning topics with optional categories</li>
+        <li>Mark topics as completed</li>
+        <li>Persist data to a JSON file</li>
+        <li>Show statistics (total, completed, percentage, by category)</li>
+        <li>Search topics by keyword</li>
+        <li>Export a simple Markdown report</li>
+      </ul>
+      <p>Apply everything you have learned: functions, data structures, file handling, error handling and clean structure. This project should feel like a small professional tool.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 14 as completed</label>
+    </section>
+  </div>
+</div>
+
+<footer class="footer">
+  <h3>TechLearn Tanzania</h3>
+  <p>Python Professional Masterclass • Deep Mastery Path • 2026</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const STORAGE_KEY = "techlearn_python_masterclass_progress_v1";
+  const progressText = document.getElementById("progressText");
+  const progressBar = document.getElementById("progressBar");
+  const syncStatus = document.getElementById("syncStatus");
+  const checkboxes = Array.from(document.querySelectorAll('section.lesson[id^="chapter-"] input.complete[type="checkbox"]'));
+
+  function updateProgress(){
+    const total = checkboxes.length;
+    const completed = checkboxes.filter(b => b.checked).length;
+    const percentage = total ? Math.round((completed/total)*100) : 0;
+    if(progressText) progressText.textContent = percentage + "% completed (" + completed + "/" + total + " chapters)";
+    if(progressBar) progressBar.style.width = percentage + "%";
+  }
+
+  function save(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkboxes.map(b => b.checked)));
+      if(syncStatus) syncStatus.textContent = "✓ Progress saved on this device.";
+    }catch(e){
+      if(syncStatus) syncStatus.textContent = "Unable to save progress in this browser.";
+    }
+  }
+
+  function load(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      checkboxes.forEach((box, i) => {
+        if(typeof saved[i] === "boolean") box.checked = saved[i];
+      });
+    }catch(e){}
+    updateProgress();
+  }
+
+  checkboxes.forEach(box => {
+    box.addEventListener("change", function(){
+      updateProgress();
+      save();
+    });
+  });
+
+  load();
+})();
+</script>
+<script src="progress.js"></script>
+<script src="site-chrome.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JavaScript Professional Masterclass — beginner to pro with deep lectures and interactive practice.">
+<meta name="theme-color" content="#101a35">
+<title>JavaScript Professional Masterclass | TechLearn Tanzania</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fc;--surface:#fff;--dark:#101a35;--primary:#f0db4f;--accent:#323330;--text:#18233d;--muted:#68758d;--border:#e3e9f3;--green:#12a879}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+.topbar{height:70px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20}
+.brand{font-size:20px;font-weight:800;color:var(--dark)}.brand span{color:#e4c200}
+.topbar a:last-child{color:#c9a800;font-size:13px;font-weight:700}
+.hero{padding:65px 7%;color:white;background:linear-gradient(110deg,rgba(10,20,50,.97),rgba(50,51,48,.9),rgba(240,219,79,.2)),url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=85") center/cover}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{color:#f0db4f;font-size:11px;font-weight:800;letter-spacing:2px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:15px 0}
+.hero p{max-width:650px;color:#d4def3;font-size:15px}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-tags span{padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.12);font-size:11px}
+.progress-wrap{background:#fff;border-bottom:1px solid var(--border);padding:17px 5%}
+.progress-inner{max-width:1100px;margin:auto}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;margin-bottom:9px}
+.progress-top span:last-child{color:#c9a800}
+.progress-track{height:8px;background:#e8edf7;border-radius:20px;overflow:hidden}
+.progress-fill{width:0;height:100%;background:linear-gradient(90deg,#f0db4f,#323330);transition:width .35s}
+#syncStatus{font-size:11px;color:var(--muted);margin-top:10px}
+.layout{max-width:1250px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:260px 1fr;gap:28px}
+.sidebar{position:sticky;top:90px;align-self:start;background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;max-height:calc(100vh - 120px);overflow:auto}
+.sidebar h3{font-size:13px;margin:0 0 12px;color:var(--dark)}
+.sidebar nav a{display:block;padding:9px 11px;border-radius:8px;font-size:12.5px;color:var(--muted);margin-bottom:3px;transition:.2s}
+.sidebar nav a:hover,.sidebar nav a.active{background:#fff8d6;color:#8a7500;font-weight:600}
+.main-content{min-width:0}
+.intro-card,.lesson{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:22px}
+.lesson-number{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#c9a800;margin-bottom:8px}
+.lesson h2{font-size:22px;margin:0 0 14px;color:var(--dark)}
+.lesson h3{font-size:16px;margin:22px 0 10px;color:var(--dark)}
+.lesson p,.lesson li{font-size:14.5px;color:#3a4660}
+.lesson ul,.lesson ol{padding-left:20px;margin:10px 0}
+.code{background:#101a35;color:#b9e8d2;border-radius:10px;padding:16px;font-family:ui-monospace,monospace;font-size:13px;overflow-x:auto;margin:14px 0;line-height:1.55}
+.tip{background:#fff8d6;border-left:4px solid #f0db4f;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:13.5px}
+.exercise{background:#f8fafc;border:1px dashed #c5d0e0;border-radius:10px;padding:16px;margin:18px 0}
+.exercise strong{display:block;margin-bottom:6px;color:var(--dark)}
+.complete-row{border-top:1px solid var(--border);margin-top:22px;padding-top:17px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--green);cursor:pointer}
+.complete-row input{width:19px;height:19px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+.footer{background:#101a35;color:#c0cce0;text-align:center;padding:35px 15px;font-size:12px;margin-top:40px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}}
+</style>
+</head>
+<body data-course="javascript" data-storage-key="techlearn_js_masterclass_progress_v1">
+<header class="topbar">
+  <a class="brand" href="index.html">Tech<span>Learn</span> Tanzania</a>
+  <a href="dashboard.html">← My Dashboard</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">JAVASCRIPT PROFESSIONAL MASTERCLASS</div>
+    <h1>From variables to modern interactive apps</h1>
+    <p>Deep, practical JavaScript: language fundamentals, DOM, events, async, modules and the habits that turn beginners into confident frontend developers.</p>
+    <div class="hero-tags">
+      <span>Beginner → Pro</span>
+      <span>10 Core Chapters</span>
+      <span>Live examples</span>
+      <span>Progress Tracking</span>
+    </div>
+  </div>
+</section>
+
+<section class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-top">
+      <span>Your JavaScript progress</span>
+      <span id="progressText">0% completed</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    <div id="syncStatus">Progress is saved on this device.</div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Course Map</h3>
+    <nav>
+      <a href="#chapter-1">01 • Language Basics</a>
+      <a href="#chapter-2">02 • Functions & Scope</a>
+      <a href="#chapter-3">03 • Arrays & Objects</a>
+      <a href="#chapter-4">04 • DOM Mastery</a>
+      <a href="#chapter-5">05 • Events & Interaction</a>
+      <a href="#chapter-6">06 • Async JavaScript</a>
+      <a href="#chapter-7">07 • Modules & Tooling</a>
+      <a href="#chapter-8">08 • Error Handling</a>
+      <a href="#chapter-9">09 • Modern Patterns</a>
+      <a href="#chapter-10">10 • Capstone Project</a>
+    </nav>
+  </aside>
+
+  <div class="main-content">
+    <div class="intro-card">
+      <h2>How this masterclass works</h2>
+      <p>Every chapter mixes clear theory, runnable mental models and exercises you should type yourself. Mark a chapter complete only when you can explain it and use it in a small example.</p>
+    </div>
+
+    <section class="lesson" id="chapter-1">
+      <div class="lesson-number">CHAPTER 01 • FOUNDATIONS</div>
+      <h2>Language Basics</h2>
+      <p>JavaScript runs in the browser and on servers (Node.js). It is dynamically typed and multi-paradigm.</p>
+      <div class="code">let course = "JavaScript Masterclass";
+const year = 2026;
+var legacy = "avoid when possible";
+
+console.log(typeof course); // string
+console.log(2 ** 3);        // 8
+console.log("Tech" + "Learn");</div>
+      <div class="tip"><strong>Prefer</strong> const by default, let when you need to reassign, and avoid var in modern code.</div>
+      <div class="exercise"><strong>Exercise</strong><p>Declare variables for your name, preferred language and current learning goal. Log a friendly introduction sentence.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 1 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-2">
+      <div class="lesson-number">CHAPTER 02 • FUNCTIONS</div>
+      <h2>Functions and Scope</h2>
+      <div class="code">function greet(name = "learner") {
+  return `Habari, ${name}!`;
+}
+
+const add = (a, b) => a + b;
+
+console.log(greet("Neema"));
+console.log(add(4, 6));</div>
+      <p>Understand function declarations, expressions, arrow functions, parameters, return values and block scope.</p>
+      <div class="exercise"><strong>Exercise</strong><p>Write a function that takes an array of numbers and returns the average. Handle the empty-array case.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 2 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-3">
+      <div class="lesson-number">CHAPTER 03 • DATA</div>
+      <h2>Arrays and Objects</h2>
+      <div class="code">const skills = ["HTML", "CSS", "JS"];
+skills.push("Python");
+
+const student = {
+  name: "Juma",
+  level: "Intermediate",
+  complete(chapter) {
+    console.log(`${this.name} finished ${chapter}`);
+  }
+};
+
+student.complete("DOM");</div>
+      <div class="exercise"><strong>Exercise</strong><p>Create an array of course objects (title, hours, completed). Write functions to count completed courses and total hours left.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 3 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-4">
+      <div class="lesson-number">CHAPTER 04 • THE PAGE</div>
+      <h2>DOM Mastery</h2>
+      <p>The Document Object Model lets JavaScript read and change the page.</p>
+      <div class="code">// Common patterns
+// document.querySelector(".hero h1")
+// element.textContent = "New title"
+// element.classList.add("visible")
+// element.setAttribute("data-id", "42")</div>
+      <div class="exercise"><strong>Exercise</strong><p>Build a page with a button that changes the background colour of a card and updates a counter each time it is clicked.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 4 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-5">
+      <div class="lesson-number">CHAPTER 05 • INTERACTION</div>
+      <h2>Events</h2>
+      <div class="code">// button.addEventListener("click", () => {
+//   console.log("Clicked");
+// });
+
+// form.addEventListener("submit", (e) => {
+//   e.preventDefault();
+//   // handle data
+// });</div>
+      <p>Master click, input, submit, keydown and the idea of event delegation for lists that grow dynamically.</p>
+      <div class="exercise"><strong>Exercise</strong><p>Create a simple todo list: type a task, press Enter or click Add, and see it appear in a list. Add a delete button for each item.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 5 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-6">
+      <div class="lesson-number">CHAPTER 06 • TIME</div>
+      <h2>Asynchronous JavaScript</h2>
+      <div class="code">// Promises and async/await
+async function loadData() {
+  try {
+    const res = await fetch("https://api.github.com");
+    const data = await res.json();
+    console.log(data);
+  } catch (err) {
+    console.error("Request failed", err);
+  }
+}</div>
+      <p>Understand callbacks → promises → async/await. Learn why the event loop matters.</p>
+      <div class="exercise"><strong>Exercise</strong><p>Fetch a public API (or simulate with setTimeout) and display the result in the page when ready, with a loading state.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 6 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-7">
+      <div class="lesson-number">CHAPTER 07 • STRUCTURE</div>
+      <h2>Modules and Modern Tooling</h2>
+      <p>Use ES modules (import/export), keep files small, and understand why bundlers exist. Separate pure logic from DOM code when possible.</p>
+      <div class="exercise"><strong>Exercise</strong><p>Split a small app into two files: one for data/logic, one for UI. Import the logic into the UI file.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 7 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-8">
+      <div class="lesson-number">CHAPTER 08 • SAFETY</div>
+      <h2>Error Handling and Debugging</h2>
+      <p>Use try/catch, guard clauses, and the browser DevTools. Never swallow errors silently in production code.</p>
+      <div class="exercise"><strong>Exercise</strong><p>Write a function that parses JSON safely and returns a clear error object when the input is invalid.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 8 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-9">
+      <div class="lesson-number">CHAPTER 09 • CRAFT</div>
+      <h2>Modern Patterns</h2>
+      <p>Destructuring, spread/rest, optional chaining, nullish coalescing, array methods (map, filter, reduce) and clean naming.</p>
+      <div class="code">const users = [
+  { name: "Asha", active: true },
+  { name: "Baraka", active: false }
+];
+
+const activeNames = users
+  .filter(u => u.active)
+  .map(u => u.name);</div>
+      <div class="exercise"><strong>Exercise</strong><p>Given an array of products, produce a new array of names of products under a given price, sorted alphabetically.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 9 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-10">
+      <div class="lesson-number">CHAPTER 10 • CAPSTONE</div>
+      <h2>Project — Interactive Learning Dashboard</h2>
+      <p>Build a single-page dashboard that lets a student:</p>
+      <ul>
+        <li>Add and remove learning goals</li>
+        <li>Mark goals complete</li>
+        <li>See live progress percentage</li>
+        <li>Persist data with localStorage</li>
+        <li>Filter goals by status</li>
+      </ul>
+      <p>This project combines DOM, events, arrays, objects and persistence.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 10 as completed</label>
+    </section>
+  </div>
+</div>
+
+<footer class="footer">
+  <h3>TechLearn Tanzania</h3>
+  <p>JavaScript Professional Masterclass • Learn. Build. Grow. • 2026</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const STORAGE_KEY = "techlearn_js_masterclass_progress_v1";
+  const progressText = document.getElementById("progressText");
+  const progressBar = document.getElementById("progressBar");
+  const syncStatus = document.getElementById("syncStatus");
+  const checkboxes = Array.from(document.querySelectorAll('section.lesson[id^="chapter-"] input.complete[type="checkbox"]'));
+
+  function updateProgress(){
+    const total = checkboxes.length;
+    const completed = checkboxes.filter(b => b.checked).length;
+    const percentage = total ? Math.round((completed/total)*100) : 0;
+    if(progressText) progressText.textContent = percentage + "% completed (" + completed + "/" + total + " chapters)";
+    if(progressBar) progressBar.style.width = percentage + "%";
+  }
+
+  function save(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkboxes.map(b => b.checked)));
+      if(syncStatus) syncStatus.textContent = "✓ Progress saved on this device.";
+    }catch(e){
+      if(syncStatus) syncStatus.textContent = "Unable to save progress.";
+    }
+  }
+
+  function load(){
+    try{
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      checkboxes.forEach((box, i) => { if(typeof saved[i] === "boolean") box.checked = saved[i]; });
+    }catch(e){}
+    updateProgress();
+  }
+
+  checkboxes.forEach(box => box.addEventListener("change", () => { updateProgress(); save(); }));
+  load();
+})();
+</script>
+<script src="progress.js"></script>
+<script src="site-chrome.js"></script>
+</body>
+</html>

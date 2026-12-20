@@ -1,0 +1,2533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Complete HTML Masterclass by TechLearn Tanzania. Learn HTML from beginner to advanced through professional lessons, examples, quizzes and practical projects.">
+<meta name="theme-color" content="#101a35">
+<title>Complete HTML Masterclass | TechLearn Tanzania</title>
+
+<style>
+:root{
+  --bg:#f4f7fc;
+  --surface:#ffffff;
+  --text:#172033;
+  --muted:#68758b;
+  --primary:#3157e8;
+  --secondary:#7548df;
+  --border:#e5eaf3;
+  --success:#138a55;
+  --danger:#d83b4b;
+  --dark:#101a35;
+  --code:#111827;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.75;
+}
+button,input,textarea{font:inherit}
+a{color:var(--primary);text-decoration:none}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;
+  padding:15px 6%;
+  background:rgba(16,26,53,.97);
+  color:white;
+}
+.brand{font-size:19px;font-weight:800}
+.brand span{color:#8ea6ff}
+.toplinks{display:flex;gap:20px;flex-wrap:wrap}
+.toplinks a{color:#e4eaff;font-size:13px}
+.hero{
+  padding:65px 6%;
+  color:white;
+  background:linear-gradient(120deg,#101a35,#253e88,#6039a9);
+}
+.hero-inner{max-width:1150px;margin:auto}
+.eyebrow{
+  color:#b9caff;font-weight:700;
+  letter-spacing:2px;font-size:12px;
+}
+.hero h1{
+  font-size:clamp(32px,6vw,55px);
+  line-height:1.15;margin:12px 0;
+}
+.hero p{max-width:700px;color:#e0e7ff}
+.hero-stats{display:flex;gap:25px;flex-wrap:wrap;margin-top:25px}
+.hero-stats strong{display:block;font-size:22px}
+.hero-stats span{font-size:12px;color:#cbd5ff}
+.progress-card{
+  max-width:1150px;margin:20px auto;
+  background:white;padding:20px;
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+.progress-info{display:flex;justify-content:space-between;gap:10px}
+.progress-track{
+  height:10px;background:#e9edfa;
+  border-radius:20px;overflow:hidden;margin-top:12px;
+}
+.progress-bar{
+  width:0;height:100%;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  transition:width .3s;
+}
+.layout{
+  max-width:1400px;margin:25px auto;
+  padding:0 3%;
+  display:grid;
+  grid-template-columns:270px minmax(0,1fr);
+  gap:25px;
+  align-items:start;
+}
+.sidebar{
+  position:sticky;top:85px;
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:18px;
+  max-height:calc(100vh - 105px);overflow:auto;
+}
+.sidebar h3{margin-top:0}
+.sidebar a{
+  display:block;padding:9px 11px;
+  border-radius:8px;color:#526078;
+  font-size:13px;
+}
+.sidebar a:hover{background:#eef2ff;color:var(--primary)}
+.main-content{min-width:0}
+.chapter{
+  background:white;border:1px solid var(--border);
+  border-radius:16px;padding:clamp(18px,4vw,38px);
+  margin-bottom:25px;scroll-margin-top:85px;
+}
+.chapter-heading{
+  border-bottom:1px solid var(--border);
+  padding-bottom:18px;margin-bottom:25px;
+}
+.chapter-number{
+  color:var(--primary);font-size:12px;
+  font-weight:800;letter-spacing:2px;
+}
+.chapter h2{font-size:clamp(25px,4vw,34px);line-height:1.3}
+.chapter h3{
+  margin-top:32px;font-size:20px;
+  color:#24345c;
+}
+.chapter p,.chapter li{color:#536078}
+.chapter strong{color:#24345c}
+.chapter pre{
+  background:var(--code);color:#e5edff;
+  padding:18px;border-radius:10px;
+  overflow-x:auto;line-height:1.65;
+  font-size:13px;
+}
+.chapter code{
+  font-family:Consolas,monospace;
+}
+.chapter p code,.chapter li code{
+  background:#eef1fa;color:#6242c5;
+  padding:2px 5px;border-radius:4px;
+}
+.note,.tip,.warning{
+  padding:15px 18px;border-radius:10px;
+  margin:20px 0;
+}
+.note{background:#eef3ff;border-left:4px solid var(--primary)}
+.tip{background:#eaf8f1;border-left:4px solid var(--success)}
+.warning{background:#fff4e8;border-left:4px solid #e79a32}
+.quiz{
+  border:1px solid var(--border);
+  border-radius:12px;padding:20px;margin-top:20px;
+}
+.quiz-question{font-weight:700;margin-bottom:15px}
+.quiz-option{
+  display:block;width:100%;text-align:left;
+  padding:12px;margin:8px 0;
+  background:#f5f7fc;border:1px solid var(--border);
+  border-radius:8px;cursor:pointer;color:var(--text);
+}
+.quiz-option:hover{border-color:var(--primary)}
+.quiz-option.correct{background:#e5f7ed;border-color:var(--success)}
+.quiz-option.wrong{background:#fff0f0;border-color:var(--danger)}
+.quiz-button,.action-button{
+  border:0;border-radius:8px;padding:11px 18px;
+  background:var(--primary);color:white;
+  cursor:pointer;margin-top:12px;font-weight:700;
+}
+.quiz-result{font-weight:700;margin-top:15px}
+.complete-label{
+  display:flex;align-items:center;gap:10px;
+  margin-top:25px;padding:15px;
+  background:#f0f7f3;border-radius:9px;
+}
+.complete-label input{width:19px;height:19px}
+.playground textarea{
+  width:100%;min-height:190px;padding:15px;
+  background:#111827;color:#e5edff;
+  border:0;border-radius:10px;
+  font-family:Consolas,monospace;
+}
+.playground iframe{
+  width:100%;height:220px;
+  border:1px solid var(--border);
+  border-radius:10px;background:white;
+}
+footer{
+  background:var(--dark);color:white;
+  text-align:center;padding:30px 15px;margin-top:50px;
+}
+footer p{color:#c3cce5;font-size:13px}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+  .toplinks{gap:10px}
+}
+@media(max-width:520px){
+  .topbar{padding:13px 4%;align-items:flex-start;flex-direction:column}
+  .hero{padding:45px 5%}
+  .hero-stats{gap:15px}
+  .chapter{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">TechLearn <span>Tanzania</span></div>
+  <nav class="toplinks">
+    <a href="index.html">Home</a>
+    <a href="#course">HTML Course</a>
+    <a href="#projects">Projects</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">TECHLEARN TANZANIA • PROFESSIONAL PROGRAMMING EDUCATION</div>
+    <h1>Complete HTML Masterclass</h1>
+    <p>
+      Master HTML from the fundamentals to advanced web development.
+      Learn through structured lessons, professional examples,
+      interactive quizzes and practical projects.
+    </p>
+    <div class="hero-stats">
+      <div><strong>15</strong><span>Chapters</span></div>
+      <div><strong>Beginner–Advanced</strong><span>Learning level</span></div>
+      <div><strong>Practical</strong><span>Learning approach</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="progress-card">
+  <div class="progress-info">
+    <strong>Course Progress</strong>
+    <span id="progressText">0% completed</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</div>
+
+<div class="layout" id="course">
+
+<aside class="sidebar">
+  <h3>Course Contents</h3>
+  <a href="#chapter1">01. Introduction to HTML</a>
+  <a href="#chapter2">02. Document Structure</a>
+  <a href="#chapter3">03. Elements and Tags</a>
+  <a href="#chapter4">04. HTML Attributes</a>
+  <a href="#chapter5">05. Text Formatting</a>
+  <a href="#chapter6">06. Links and Navigation</a>
+  <a href="#chapter7">07. HTML Lists</a>
+  <a href="#chapter8">08. Images</a>
+  <a href="#chapter9">09. HTML Tables</a>
+  <a href="#chapter10">10. HTML Forms</a>
+  <a href="#chapter11">11. Semantic HTML</a>
+  <a href="#chapter12">12. Audio and Video</a>
+  <a href="#chapter13">13. Metadata and SEO</a>
+  <a href="#chapter14">14. Accessibility</a>
+  <a href="#chapter15">15. Practical Projects</a>
+</aside>
+
+<main class="main-content">
+
+<!-- CHAPTER 1 -->
+<section class="chapter" id="chapter1">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 01</span>
+<h2>Introduction to HTML</h2>
+<p>Understand the foundation of web development and the role of HTML in building websites.</p>
+</div>
+
+<h3>1.1 What is HTML?</h3>
+<p>
+HTML stands for <strong>HyperText Markup Language</strong>. It is the standard
+markup language used to describe the structure and meaning of content on web pages.
+It tells a browser which parts of a page are headings, paragraphs, links,
+images, lists, forms and other content.
+</p>
+<p>
+HTML is not a programming language because it does not provide general-purpose
+programming logic such as loops, conditions and algorithms. Instead, it uses
+elements and attributes to organize information into a document that browsers
+can interpret and display.
+</p>
+
+<div class="note">
+<strong>Key concept:</strong> HTML defines the structure and meaning of content.
+CSS controls presentation, while JavaScript adds behavior and interactivity.
+</div>
+
+<h3>1.2 How the Web Works</h3>
+<p>
+When a user enters a web address, the browser requests a resource from a web
+server. The server responds with files such as HTML, CSS, JavaScript and images.
+The browser processes these resources and renders the page.
+</p>
+<ol>
+<li>The user enters a URL or follows a link.</li>
+<li>The browser identifies the server and requests the resource.</li>
+<li>The server returns the requested files or a response.</li>
+<li>The browser parses HTML and builds the document structure.</li>
+<li>CSS is applied and JavaScript may execute.</li>
+<li>The browser displays the rendered page.</li>
+</ol>
+
+<h3>1.3 HTML, CSS and JavaScript</h3>
+<ul>
+<li><strong>HTML:</strong> Defines the structure and meaning of content.</li>
+<li><strong>CSS:</strong> Controls colors, spacing, layout, typography and responsive design.</li>
+<li><strong>JavaScript:</strong> Handles logic, dynamic updates, validation and user interactions.</li>
+</ul>
+<pre><code>&lt;h1&gt;Welcome to TechLearn&lt;/h1&gt;
+&lt;p&gt;Learn web development step by step.&lt;/p&gt;
+
+&lt;style&gt;
+  h1 { color: blue; }
+&lt;/style&gt;
+
+&lt;script&gt;
+  console.log("Welcome!");
+&lt;/script&gt;</code></pre>
+
+<h3>1.4 What is an HTML Element?</h3>
+<p>
+An HTML element usually consists of an opening tag, content and a closing tag.
+The complete element represents a piece of structured content.
+</p>
+<pre><code>&lt;p&gt;HTML is easy to start learning.&lt;/p&gt;</code></pre>
+<p>
+In this example, <code>&lt;p&gt;</code> is the opening tag,
+<code>HTML is easy to start learning.</code> is the content,
+and <code>&lt;/p&gt;</code> is the closing tag.
+</p>
+
+<h3>1.5 Tools Required for HTML Development</h3>
+<ul>
+<li>A code editor such as Acode, Visual Studio Code or another text editor.</li>
+<li>A modern browser such as Chrome, Firefox or Edge.</li>
+<li>A folder for organizing website files.</li>
+<li>Basic knowledge of saving and opening files.</li>
+</ul>
+
+<h3>1.6 Creating Your First HTML File</h3>
+<ol>
+<li>Open your code editor.</li>
+<li>Create a new project folder named <code>my-first-website</code>.</li>
+<li>Create a file named <code>index.html</code>.</li>
+<li>Enter the following code.</li>
+<li>Save the file and open it in a browser.</li>
+</ol>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My First Website&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, World!&lt;/h1&gt;
+  &lt;p&gt;This is my first HTML webpage.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h3>1.7 Understanding the Browser</h3>
+<p>
+A browser reads an HTML document and constructs a Document Object Model (DOM).
+The DOM represents the document as a tree of objects. JavaScript can use the
+DOM to inspect and update page content.
+</p>
+
+<h3>Chapter 1 Practical Exercise</h3>
+<p>Create a webpage containing a heading with your name, a paragraph describing yourself, and a second heading titled My Learning Goals.</p>
+
+<div class="quiz" data-quiz="q1"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="1">
+I have completed Chapter 1
+</label>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="chapter" id="chapter2">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 02</span>
+<h2>HTML Document Structure</h2>
+<p>Understand the anatomy of an HTML document and the purpose of its essential elements.</p>
+</div>
+
+<h3>2.1 The DOCTYPE Declaration</h3>
+<p>
+The <code>&lt;!DOCTYPE html&gt;</code> declaration tells the browser that
+the document uses modern HTML. It helps the browser render the document
+using standards mode rather than quirks mode.
+</p>
+<pre><code>&lt;!DOCTYPE html&gt;</code></pre>
+
+<h3>2.2 The HTML Root Element</h3>
+<p>
+The <code>&lt;html&gt;</code> element is the root of the document.
+All other HTML elements, apart from the doctype declaration, are contained
+inside it.
+</p>
+<pre><code>&lt;html lang="en"&gt;
+  ...
+&lt;/html&gt;</code></pre>
+<p>
+The <code>lang</code> attribute identifies the primary language of the page.
+For a Swahili document, use <code>lang="sw"</code>.
+</p>
+
+<h3>2.3 The Head Element</h3>
+<p>
+The <code>&lt;head&gt;</code> element contains document information and
+references to resources. Most of its contents are not displayed as normal
+page content.
+</p>
+<pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My Website&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+
+<h3>2.4 Character Encoding</h3>
+<p>
+The <code>charset</code> metadata specifies how characters are encoded.
+UTF-8 supports a wide range of writing systems and symbols.
+</p>
+<pre><code>&lt;meta charset="UTF-8"&gt;</code></pre>
+
+<h3>2.5 Viewport Metadata</h3>
+<p>
+The viewport declaration helps browsers display a page at an appropriate
+width on mobile devices. It is an important part of responsive web development.
+</p>
+<pre><code>&lt;meta name="viewport"
+content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+
+<h3>2.6 The Title Element</h3>
+<p>
+The <code>&lt;title&gt;</code> element defines the document title shown
+in the browser tab. Search engines may also use it as the title of a search
+result.
+</p>
+<pre><code>&lt;title&gt;HTML Course | TechLearn Tanzania&lt;/title&gt;</code></pre>
+
+<h3>2.7 The Body Element</h3>
+<p>
+The <code>&lt;body&gt;</code> element contains the content displayed as
+the page itself, including headings, paragraphs, images, links and forms.
+</p>
+
+<h3>2.8 Complete Document Example</h3>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="A beginner HTML lesson."&gt;
+  &lt;title&gt;HTML Document Structure&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Website&lt;/h1&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;p&gt;Welcome to my first structured webpage.&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;
+    &lt;p&gt;Copyright 2026&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h3>2.9 Common Document Structure Errors</h3>
+<ul>
+<li>Forgetting the doctype declaration.</li>
+<li>Placing visible page content inside the head instead of the body.</li>
+<li>Using multiple document titles accidentally.</li>
+<li>Forgetting a meaningful page language.</li>
+<li>Leaving out viewport metadata on a mobile-friendly website.</li>
+</ul>
+
+<h3>Chapter 2 Practical Exercise</h3>
+<p>Create a complete HTML document with a title, description, header, main content and footer. Set the language to English or Swahili.</p>
+
+<div class="quiz" data-quiz="q2"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="2">
+I have completed Chapter 2
+</label>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="chapter" id="chapter3">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 03</span>
+<h2>HTML Elements, Tags and Nesting</h2>
+<p>Learn how HTML elements are constructed, combined and organized into document structures.</p>
+</div>
+
+<h3>3.1 Tags and Elements</h3>
+<p>
+A tag is the markup notation written between angle brackets, such as
+<code>&lt;p&gt;</code>. An element is the complete structure represented
+by that markup, including its content and closing tag where required.
+</p>
+
+<h3>3.2 Opening and Closing Tags</h3>
+<pre><code>&lt;h2&gt;Introduction to HTML&lt;/h2&gt;</code></pre>
+<p>
+The opening tag begins the element. The closing tag contains a forward slash.
+The content appears between them.
+</p>
+
+<h3>3.3 Void Elements</h3>
+<p>
+Void elements cannot contain child content and do not have closing tags.
+Common examples include:
+</p>
+<ul>
+<li><code>&lt;br&gt;</code> — line break.</li>
+<li><code>&lt;hr&gt;</code> — thematic break.</li>
+<li><code>&lt;img&gt;</code> — image.</li>
+<li><code>&lt;input&gt;</code> — form input.</li>
+<li><code>&lt;meta&gt;</code> — document metadata.</li>
+<li><code>&lt;link&gt;</code> — external resource relationship.</li>
+<li><code>&lt;area&gt;</code> — area in an image map.</li>
+<li><code>&lt;source&gt;</code> — media source.</li>
+</ul>
+<pre><code>&lt;img src="logo.png" alt="Company logo"&gt;
+&lt;input type="text" name="username"&gt;
+&lt;br&gt;</code></pre>
+
+<h3>3.4 Nested Elements</h3>
+<p>
+Nesting means placing one element inside another. Proper nesting ensures
+that elements form a valid and understandable document tree.
+</p>
+<pre><code>&lt;article&gt;
+  &lt;h2&gt;Web Development&lt;/h2&gt;
+  &lt;p&gt;Learn &lt;strong&gt;HTML&lt;/strong&gt; step by step.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+<div class="warning">
+<strong>Incorrect nesting:</strong>
+<code>&lt;p&gt;&lt;strong&gt;Hello&lt;/p&gt;&lt;/strong&gt;</code>
+The strong element must close before the paragraph closes.
+</div>
+
+<h3>3.5 Parent, Child and Sibling Relationships</h3>
+<p>
+In the DOM tree, an element that directly contains another element is its
+parent. The contained element is its child. Elements sharing the same
+immediate parent are siblings.
+</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<p>
+The <code>ul</code> element is the parent. Each <code>li</code> element
+is a child, and the three list items are siblings.
+</p>
+
+<h3>3.6 Block and Inline Content</h3>
+<p>
+Many HTML elements are commonly displayed as block-level or inline content
+by browsers' default styles. Block elements generally start on a new line,
+while inline elements flow within surrounding text.
+</p>
+<ul>
+<li>Common block elements: <code>div</code>, <code>p</code>, <code>h1</code>, <code>section</code>.</li>
+<li>Common inline elements: <code>span</code>, <code>a</code>, <code>strong</code>, <code>em</code>.</li>
+</ul>
+<p>CSS can change how elements are displayed, so these are default presentation patterns, not immutable HTML rules.</p>
+
+<h3>3.7 The DIV and SPAN Elements</h3>
+<p>
+The <code>&lt;div&gt;</code> element is a generic container for grouping
+flow content. The <code>&lt;span&gt;</code> element is a generic inline
+container. Use semantic elements when they better describe the content.
+</p>
+<pre><code>&lt;div class="card"&gt;
+  &lt;h2&gt;HTML Course&lt;/h2&gt;
+  &lt;p&gt;Learn &lt;span class="highlight"&gt;HTML basics&lt;/span&gt;.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+<h3>Chapter 3 Practical Exercise</h3>
+<p>Build a nested article containing a heading, two paragraphs, emphasized text and a list of three technologies. Ensure every element is correctly nested.</p>
+
+<div class="quiz" data-quiz="q3"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="3">
+I have completed Chapter 3
+</label>
+</section>
+
+<!-- CHAPTER 4 -->
+<section class="chapter" id="chapter4">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 04</span>
+<h2>HTML Attributes</h2>
+<p>Learn how attributes configure elements, provide additional information and connect HTML to user interaction.</p>
+</div>
+
+<h3>4.1 What Are HTML Attributes?</h3>
+<p>
+Attributes provide additional information about HTML elements or configure
+their behavior. They are written in the opening tag and commonly consist
+of a name and a value.
+</p>
+<pre><code>&lt;a href="https://example.com"&gt;Visit website&lt;/a&gt;</code></pre>
+<p>
+Here, <code>href</code> is the attribute name and
+<code>https://example.com</code> is its value.
+</p>
+
+<h3>4.2 Attribute Syntax and Rules</h3>
+<ul>
+<li>Attributes are placed in the opening tag.</li>
+<li>Attribute names are generally written in lowercase.</li>
+<li>Quoted values are recommended for clarity and reliability.</li>
+<li>Multiple attributes can be used in one element.</li>
+<li>The same attribute should not be duplicated in one start tag.</li>
+</ul>
+<pre><code>&lt;img src="photo.jpg" alt="A student learning HTML" width="400"&gt;</code></pre>
+
+<h3>4.3 Global Attributes</h3>
+<p>
+Global attributes can be used on most HTML elements. Important examples include:
+</p>
+<ul>
+<li><code>id</code> — identifies a unique element within a document.</li>
+<li><code>class</code> — groups elements for CSS and JavaScript.</li>
+<li><code>style</code> — applies inline CSS declarations.</li>
+<li><code>title</code> — provides advisory information.</li>
+<li><code>lang</code> — identifies the language of an element's content.</li>
+<li><code>hidden</code> — indicates that an element is not currently relevant for display.</li>
+<li><code>contenteditable</code> — makes an element's content editable by the user.</li>
+<li><code>draggable</code> — specifies whether an element can be dragged.</li>
+<li><code>tabindex</code> — influences keyboard focus order and focusability.</li>
+<li><code>data-*</code> — stores custom data for scripts.</li>
+</ul>
+<pre><code>&lt;p id="intro" class="highlight" lang="en"&gt;
+  Welcome to HTML.
+&lt;/p&gt;
+
+&lt;button data-course="html"&gt;Open course&lt;/button&gt;</code></pre>
+
+<h3>4.4 Boolean Attributes</h3>
+<p>
+Boolean attributes represent true or false states. Their presence generally
+means true, while their absence means false. They do not require values such
+as "true" or "false".
+</p>
+<pre><code>&lt;input type="email" required&gt;
+&lt;button disabled&gt;Submit&lt;/button&gt;
+&lt;input type="checkbox" checked&gt;</code></pre>
+<p>
+Examples include <code>required</code>, <code>disabled</code>,
+<code>checked</code>, <code>multiple</code>, <code>readonly</code>,
+<code>autofocus</code> and <code>selected</code>.
+</p>
+
+<h3>4.5 Link Attributes</h3>
+<ul>
+<li><code>href</code> specifies the destination.</li>
+<li><code>target</code> specifies where to open the linked resource.</li>
+<li><code>rel</code> describes the relationship between documents.</li>
+<li><code>download</code> indicates that the linked resource is intended for download.</li>
+</ul>
+<pre><code>&lt;a href="https://example.com"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+   Open Example
+&lt;/a&gt;</code></pre>
+<div class="tip">
+When opening a new tab with <code>target="_blank"</code>, use
+<code>rel="noopener noreferrer"</code> where appropriate for security and privacy.
+</div>
+
+<h3>4.6 Image Attributes</h3>
+<ul>
+<li><code>src</code> specifies the image resource.</li>
+<li><code>alt</code> provides a text alternative.</li>
+<li><code>width</code> and <code>height</code> specify image dimensions.</li>
+<li><code>loading="lazy"</code> can defer loading of off-screen images.</li>
+</ul>
+<pre><code>&lt;img src="student.jpg"
+     alt="Student practicing web development"
+     width="600"
+     height="400"
+     loading="lazy"&gt;</code></pre>
+
+<h3>4.7 Form Attributes</h3>
+<p>
+Form controls use attributes to define input types, names, values,
+instructions and validation constraints.
+</p>
+<pre><code>&lt;input type="text"
+       name="username"
+       placeholder="Enter username"
+       minlength="3"
+       maxlength="20"
+       required&gt;
+
+&lt;input type="number" min="1" max="100"&gt;</code></pre>
+
+<h3>4.8 Global vs Element-Specific Attributes</h3>
+<p>
+Global attributes can be used on many different elements. Element-specific
+attributes are meaningful only on particular elements or categories of elements.
+For example, <code>href</code> is commonly used with links, while
+<code>src</code> is used by images and embedded resources.
+</p>
+
+<h3>4.9 Common Attribute Mistakes</h3>
+<ul>
+<li>Using an image without a useful alt attribute.</li>
+<li>Using the same ID for multiple elements in one document.</li>
+<li>Leaving out quotation marks around attribute values.</li>
+<li>Using an incorrect attribute name.</li>
+<li>Assuming client-side form validation replaces server-side validation.</li>
+</ul>
+
+<h3>4.10 Practical Project: Student Registration Form</h3>
+<pre><code>&lt;form action="/register" method="post"&gt;
+  &lt;label for="name"&gt;Full name&lt;/label&gt;
+  &lt;input id="name" name="name"
+         type="text" required&gt;
+
+  &lt;label for="email"&gt;Email address&lt;/label&gt;
+  &lt;input id="email" name="email"
+         type="email" required&gt;
+
+  &lt;button type="submit"&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p>
+This is a structural example. A real registration system also needs a server
+to receive, validate and securely process submitted data.
+</p>
+
+<h3>Chapter 4 Practical Exercise</h3>
+<p>Create a profile card with a unique ID, a CSS class, an image with alt text, and a link that opens an external website safely in a new tab.</p>
+
+<div class="quiz" data-quiz="q4"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="4">
+I have completed Chapter 4
+</label>
+</section>
+
+<!-- CHAPTER 5 -->
+<section class="chapter" id="chapter5">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 05</span>
+<h2>HTML Text Formatting</h2>
+<p>Use text elements to communicate emphasis, importance, technical content and editorial changes.</p>
+</div>
+
+<h3>5.1 Semantic Text Formatting</h3>
+<p>
+HTML offers elements that describe the meaning of text, not just its appearance.
+Semantic formatting helps browsers, assistive technologies and other software
+interpret the content more accurately.
+</p>
+
+<h3>5.2 Strong Importance and Bold Attention</h3>
+<p>
+The <code>&lt;strong&gt;</code> element represents strong importance,
+seriousness or urgency. Browsers normally render it in bold.
+The <code>&lt;b&gt;</code> element draws attention without expressing
+the same importance.
+</p>
+<pre><code>&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; Save your work.&lt;/p&gt;
+&lt;p&gt;Learn &lt;b&gt;HTML&lt;/b&gt; with practical lessons.&lt;/p&gt;</code></pre>
+
+<h3>5.3 Emphasis and Italic Text</h3>
+<p>
+The <code>&lt;em&gt;</code> element indicates stress emphasis.
+The <code>&lt;i&gt;</code> element marks text set apart from normal prose,
+such as a technical term or a phrase in another language.
+</p>
+<pre><code>&lt;p&gt;You &lt;em&gt;must&lt;/em&gt; practice regularly.&lt;/p&gt;
+&lt;p&gt;The word &lt;i&gt;bonjour&lt;/i&gt; is French.&lt;/p&gt;</code></pre>
+
+<h3>5.4 Highlighted Text</h3>
+<p>
+The <code>&lt;mark&gt;</code> element represents text highlighted because
+of its relevance in the current context.
+</p>
+<pre><code>&lt;p&gt;Remember to study &lt;mark&gt;HTML attributes&lt;/mark&gt;.&lt;/p&gt;</code></pre>
+
+<h3>5.5 Small Print</h3>
+<p>
+The <code>&lt;small&gt;</code> element represents side comments or
+small print, such as copyright notices and disclaimers.
+</p>
+<pre><code>&lt;p&gt;&lt;small&gt;Copyright 2026 TechLearn Tanzania.&lt;/small&gt;&lt;/p&gt;</code></pre>
+
+<h3>5.6 Inserted and Deleted Content</h3>
+<p>
+The <code>&lt;del&gt;</code> element represents deleted content, while
+<code>&lt;ins&gt;</code> represents inserted content.
+These elements can be useful for showing editorial changes.
+</p>
+<pre><code>&lt;p&gt;Price: &lt;del&gt;50,000 TZS&lt;/del&gt; 35,000 TZS&lt;/p&gt;
+&lt;p&gt;New price: &lt;ins&gt;35,000 TZS&lt;/ins&gt;&lt;/p&gt;</code></pre>
+
+<h3>5.7 Superscript and Subscript</h3>
+<p>
+Use <code>&lt;sup&gt;</code> for superscript text, such as mathematical
+powers. Use <code>&lt;sub&gt;</code> for subscript text, such as chemical
+formulas.
+</p>
+<pre><code>&lt;p&gt;2&lt;sup&gt;3&lt;/sup&gt; = 8&lt;/p&gt;
+&lt;p&gt;Water: H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;</code></pre>
+
+<h3>5.8 Quotations</h3>
+<p>
+The <code>&lt;q&gt;</code> element represents a short inline quotation.
+The <code>&lt;blockquote&gt;</code> element represents a longer quotation
+that forms a separate block of content.
+</p>
+<pre><code>&lt;p&gt;The teacher said, &lt;q&gt;Practice makes progress.&lt;/q&gt;&lt;/p&gt;
+
+&lt;blockquote cite="https://example.com/source"&gt;
+  Learning requires patience and consistent practice.
+&lt;/blockquote&gt;</code></pre>
+
+<h3>5.9 Computer Code and Technical Text</h3>
+<ul>
+<li><code>&lt;code&gt;</code> represents a fragment of computer code.</li>
+<li><code>&lt;pre&gt;</code> preserves whitespace and line breaks.</li>
+<li><code>&lt;kbd&gt;</code> represents user keyboard input.</li>
+<li><code>&lt;samp&gt;</code> represents sample program output.</li>
+<li><code>&lt;var&gt;</code> represents a variable.</li>
+</ul>
+<pre><code>&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; to save.&lt;/p&gt;
+&lt;p&gt;Output: &lt;samp&gt;File saved&lt;/samp&gt;&lt;/p&gt;
+&lt;p&gt;The variable &lt;var&gt;total&lt;/var&gt; stores the result.&lt;/p&gt;
+
+&lt;pre&gt;&lt;code&gt;
+function greet() {
+  console.log("Hello!");
+}
+&lt;/code&gt;&lt;/pre&gt;</code></pre>
+
+<h3>5.10 Line Breaks and Thematic Breaks</h3>
+<p>
+The <code>&lt;br&gt;</code> element creates a line break within content.
+The <code>&lt;hr&gt;</code> element represents a thematic change between
+sections. Neither should be used as a substitute for CSS layout and spacing.
+</p>
+<pre><code>&lt;p&gt;
+TechLearn Tanzania&lt;br&gt;
+Mwanza, Tanzania
+&lt;/p&gt;
+
+&lt;hr&gt;</code></pre>
+
+<h3>5.11 Formatting Best Practices</h3>
+<ul>
+<li>Choose elements according to meaning, not only visual appearance.</li>
+<li>Use headings to structure sections rather than making paragraphs bold.</li>
+<li>Use CSS when you need precise visual styling.</li>
+<li>Use quotations only when content is genuinely quoted.</li>
+<li>Use code elements for code, not ordinary text.</li>
+</ul>
+
+<h3>Chapter 5 Practical Exercise</h3>
+<p>Create an educational article using strong, em, mark, del, ins, sup, sub, blockquote and code. Make sure each element is used for an appropriate purpose.</p>
+
+<div class="quiz" data-quiz="q5"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="5">
+I have completed Chapter 5
+</label>
+</section>
+
+<!-- CHAPTER 6 -->
+<section class="chapter" id="chapter6">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 06</span>
+<h2>HTML Links and Navigation</h2>
+<p>Connect documents, pages and resources using hyperlinks and navigation structures.</p>
+</div>
+
+<h3>6.1 Understanding Hyperlinks</h3>
+<p>
+A hyperlink connects one resource to another. Links are created with the
+anchor element <code>&lt;a&gt;</code>. The <code>href</code> attribute
+specifies the destination.
+</p>
+<pre><code>&lt;a href="https://www.example.com"&gt;
+  Visit Example
+&lt;/a&gt;</code></pre>
+
+<h3>6.2 Absolute URLs</h3>
+<p>
+An absolute URL contains the complete address of a resource, including its
+scheme and domain. It is commonly used to link to external websites.
+</p>
+<pre><code>&lt;a href="https://developer.mozilla.org/"&gt;
+  Learn Web Development
+&lt;/a&gt;</code></pre>
+
+<h3>6.3 Relative URLs</h3>
+<p>
+A relative URL identifies a resource in relation to the current document
+or its base URL. It is useful for linking pages and files within the same
+website.
+</p>
+<pre><code>&lt;a href="about.html"&gt;About Us&lt;/a&gt;
+&lt;a href="courses/html.html"&gt;HTML Course&lt;/a&gt;
+&lt;a href="../index.html"&gt;Home&lt;/a&gt;</code></pre>
+
+<h3>6.4 Linking to a Section</h3>
+<p>
+A fragment identifier can point to an element with a matching ID on the
+same page or another page.
+</p>
+<pre><code>&lt;a href="#contact"&gt;Go to Contact&lt;/a&gt;
+
+&lt;section id="contact"&gt;
+  &lt;h2&gt;Contact Us&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+
+<h3>6.5 Opening Links in a New Tab</h3>
+<p>
+The <code>target="_blank"</code> value requests that a link open in a new
+browsing context, often a new tab. Use an appropriate <code>rel</code>
+value for security and privacy.
+</p>
+<pre><code>&lt;a href="https://example.com"
+   target="_blank"
+   rel="noopener noreferrer"&gt;
+  Open External Website
+&lt;/a&gt;</code></pre>
+
+<h3>6.6 Email and Telephone Links</h3>
+<p>
+The <code>mailto:</code> scheme can open the user's configured email
+application. The <code>tel:</code> scheme can initiate a phone call on
+supported devices.
+</p>
+<pre><code>&lt;a href="mailto:info@example.com"&gt;Email Us&lt;/a&gt;
+&lt;a href="tel:+255700000000"&gt;Call Us&lt;/a&gt;</code></pre>
+
+<h3>6.7 Download Links</h3>
+<p>
+The <code>download</code> attribute indicates that a linked resource is
+intended to be downloaded. Browser behavior can depend on origin and server
+configuration.
+</p>
+<pre><code>&lt;a href="files/guide.pdf" download&gt;
+  Download HTML Guide
+&lt;/a&gt;</code></pre>
+
+<h3>6.8 Navigation Menus</h3>
+<p>
+A navigation region groups important links that help users move around a
+website. Use the <code>&lt;nav&gt;</code> element for major navigation blocks.
+</p>
+<pre><code>&lt;nav aria-label="Main navigation"&gt;
+  &lt;a href="index.html"&gt;Home&lt;/a&gt;
+  &lt;a href="courses.html"&gt;Courses&lt;/a&gt;
+  &lt;a href="about.html"&gt;About&lt;/a&gt;
+  &lt;a href="contact.html"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+<h3>6.9 Link Accessibility</h3>
+<p>
+Link text should clearly describe the destination or action. Avoid vague
+labels such as "click here" when a more meaningful description is possible.
+Links should be reachable and understandable using a keyboard.
+</p>
+<pre><code>&lt;a href="html-guide.pdf"&gt;
+  Read the HTML beginner guide (PDF)
+&lt;/a&gt;</code></pre>
+
+<h3>6.10 Common Link Errors</h3>
+<ul>
+<li>Using a file path that does not exist.</li>
+<li>Forgetting the <code>href</code> attribute.</li>
+<li>Using vague link text without context.</li>
+<li>Linking to an incorrect fragment ID.</li>
+<li>Opening untrusted pages in new tabs without considering security.</li>
+</ul>
+
+<h3>Chapter 6 Practical Exercise</h3>
+<p>Create a navigation menu with Home, About, Courses and Contact. Add one external link, one email link and one link that jumps to a section on the same page.</p>
+
+<div class="quiz" data-quiz="q6"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="6">
+I have completed Chapter 6
+</label>
+</section>
+
+<!-- CHAPTER 7 -->
+<section class="chapter" id="chapter7">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 07</span>
+<h2>HTML Lists</h2>
+<p>Organize related information into ordered, unordered and descriptive lists.</p>
+</div>
+
+<h3>7.1 Why Lists Matter</h3>
+<p>
+Lists group related items into a structured sequence. They improve readability
+and make information easier to scan. HTML provides three main list types:
+unordered, ordered and description lists.
+</p>
+
+<h3>7.2 Unordered Lists</h3>
+<p>
+An unordered list represents a group of items where sequence is not important.
+It uses <code>&lt;ul&gt;</code> as the container and
+<code>&lt;li&gt;</code> for each list item.
+</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+<h3>7.3 Ordered Lists</h3>
+<p>
+An ordered list represents items in a meaningful sequence, such as steps,
+rankings or instructions. It uses <code>&lt;ol&gt;</code>.
+</p>
+<pre><code>&lt;ol&gt;
+  &lt;li&gt;Create an HTML file.&lt;/li&gt;
+  &lt;li&gt;Write the document structure.&lt;/li&gt;
+  &lt;li&gt;Save and open it in a browser.&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+<h3>7.4 Ordered List Attributes</h3>
+<p>
+The <code>start</code> attribute sets the starting number.
+The <code>reversed</code> attribute reverses the numbering direction.
+The <code>type</code> attribute selects a numbering style.
+</p>
+<pre><code>&lt;ol start="5"&gt;
+  &lt;li&gt;Fifth item&lt;/li&gt;
+  &lt;li&gt;Sixth item&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;ol type="A"&gt;
+  &lt;li&gt;Option One&lt;/li&gt;
+  &lt;li&gt;Option Two&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+<h3>7.5 Description Lists</h3>
+<p>
+A description list represents terms and their associated descriptions.
+It uses <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code> and
+<code>&lt;dd&gt;</code>.
+</p>
+<pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;The standard markup language for web documents.&lt;/dd&gt;
+
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;The language used to style web documents.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+<h3>7.6 Nested Lists</h3>
+<p>
+A list can contain another list inside one of its list items. Nested lists
+are useful for representing hierarchies and grouped categories.
+</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;Frontend
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+      &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Backend&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+<h3>7.7 Lists in Real Websites</h3>
+<p>
+Lists are commonly used for menus, course outlines, product features,
+instructions, frequently asked questions and navigation structures.
+Choose the list type based on the relationship between the items.
+</p>
+
+<h3>7.8 Common List Mistakes</h3>
+<ul>
+<li>Placing list items outside a list container.</li>
+<li>Using an ordered list when sequence has no meaning.</li>
+<li>Using manual numbers instead of an ordered list.</li>
+<li>Creating overly deep nested structures that are hard to understand.</li>
+</ul>
+
+<h3>Chapter 7 Practical Exercise</h3>
+<p>Create a course outline with an unordered list of three courses. For one course, add a nested list of three topics. Then create an ordered list showing the steps to publish a webpage.</p>
+
+<div class="quiz" data-quiz="q7"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="7">
+I have completed Chapter 7
+</label>
+</section>
+
+<!-- CHAPTER 8 -->
+<section class="chapter" id="chapter8">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 08</span>
+<h2>HTML Images and Graphics</h2>
+<p>Embed images responsibly and create meaningful visual content for web pages.</p>
+</div>
+
+<h3>8.1 Adding Images</h3>
+<p>
+The <code>&lt;img&gt;</code> element embeds an image in a document.
+It is a void element and uses attributes to identify the image source
+and provide alternative text.
+</p>
+<pre><code>&lt;img src="student.jpg"
+     alt="Student learning web development"&gt;</code></pre>
+
+<h3>8.2 Understanding the src Attribute</h3>
+<p>
+The <code>src</code> attribute identifies the image resource. It can contain
+a relative path to a local file or an absolute URL to a remote resource.
+</p>
+<pre><code>&lt;img src="images/logo.png" alt="Website logo"&gt;
+&lt;img src="https://example.com/photo.jpg"
+     alt="Example photograph"&gt;</code></pre>
+
+<h3>8.3 The Importance of Alternative Text</h3>
+<p>
+The <code>alt</code> attribute provides a text alternative when an image
+cannot be seen or loaded. Screen readers may announce this text to users
+who cannot perceive the image.
+</p>
+<ul>
+<li>Describe informative images concisely.</li>
+<li>Use empty alt text (<code>alt=""</code>) for purely decorative images.</li>
+<li>Avoid repeating nearby captions unnecessarily.</li>
+<li>Do not use filenames as meaningful descriptions.</li>
+</ul>
+
+<h3>8.4 Image Dimensions</h3>
+<p>
+The <code>width</code> and <code>height</code> attributes can reserve
+space for images and help browsers calculate layout before an image loads.
+CSS can control the rendered size.
+</p>
+<pre><code>&lt;img src="classroom.jpg"
+     alt="Students in a computer classroom"
+     width="800"
+     height="500"
+     style="max-width:100%;height:auto"&gt;</code></pre>
+
+<h3>8.5 Responsive Images with srcset</h3>
+<p>
+The <code>srcset</code> and <code>sizes</code> attributes allow browsers
+to choose an appropriate image resource based on screen size and pixel density.
+This can reduce unnecessary downloads.
+</p>
+<pre><code>&lt;img
+  src="small.jpg"
+  srcset="small.jpg 480w, medium.jpg 800w, large.jpg 1200w"
+  sizes="(max-width: 600px) 100vw, 800px"
+  alt="A landscape photograph"&gt;</code></pre>
+
+<h3>8.6 Picture Element</h3>
+<p>
+The <code>&lt;picture&gt;</code> element allows different image sources
+to be offered for different conditions, such as screen width or image format.
+The browser selects a suitable source and falls back to the img element.
+</p>
+<pre><code>&lt;picture&gt;
+  &lt;source media="(max-width: 600px)"
+          srcset="mobile.webp"&gt;
+  &lt;source type="image/webp"
+          srcset="desktop.webp"&gt;
+  &lt;img src="desktop.jpg"
+       alt="Technology learning environment"&gt;
+&lt;/picture&gt;</code></pre>
+
+<h3>8.7 Figure and Figcaption</h3>
+<p>
+Use <code>&lt;figure&gt;</code> to group self-contained media or illustrative
+content. Use <code>&lt;figcaption&gt;</code> for its caption.
+</p>
+<pre><code>&lt;figure&gt;
+  &lt;img src="html-structure.png"
+       alt="Diagram of an HTML document"
+       width="600"&gt;
+  &lt;figcaption&gt;
+    Basic structure of an HTML document.
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+<h3>8.8 Lazy Loading</h3>
+<p>
+The <code>loading="lazy"</code> attribute can defer loading an image until
+it approaches the visible viewport. It is useful for many off-screen images.
+Avoid lazy-loading the main image that is immediately visible when doing so
+would delay the important content.
+</p>
+<pre><code>&lt;img src="gallery/photo.jpg"
+     alt="A technology classroom"
+     loading="lazy"&gt;</code></pre>
+
+<h3>8.9 Image Formats</h3>
+<ul>
+<li><strong>JPEG:</strong> Common for photographs.</li>
+<li><strong>PNG:</strong> Supports transparency and lossless compression.</li>
+<li><strong>SVG:</strong> Vector graphics that scale without losing sharpness.</li>
+<li><strong>WebP:</strong> Modern format with broad browser support and efficient compression.</li>
+<li><strong>AVIF:</strong> Modern format that can provide high compression efficiency.</li>
+</ul>
+
+<h3>8.10 Common Image Errors</h3>
+<ul>
+<li>Incorrect file paths.</li>
+<li>Missing or meaningless alternative text.</li>
+<li>Very large images that slow down the page.</li>
+<li>Distorted images caused by incorrect dimensions.</li>
+<li>Using copyrighted images without permission.</li>
+</ul>
+
+<h3>Chapter 8 Practical Exercise</h3>
+<p>Create a gallery with three images. Give each image appropriate alt text, dimensions and captions. Make the images responsive and lazy-load images that are below the initial viewport.</p>
+
+<div class="quiz" data-quiz="q8"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="8">
+I have completed Chapter 8
+</label>
+</section>
+
+<!-- CHAPTER 9 -->
+<section class="chapter" id="chapter9">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 09</span>
+<h2>HTML Tables</h2>
+<p>Represent structured tabular information with rows, columns and accessible headers.</p>
+</div>
+
+<h3>9.1 What Are HTML Tables?</h3>
+<p>
+Tables organize information into rows and columns. They are suitable for
+data such as schedules, comparison results and financial records.
+They should not be used to create general page layouts.
+</p>
+
+<h3>9.2 Basic Table Structure</h3>
+<ul>
+<li><code>&lt;table&gt;</code> creates the table.</li>
+<li><code>&lt;tr&gt;</code> creates a row.</li>
+<li><code>&lt;th&gt;</code> defines a header cell.</li>
+<li><code>&lt;td&gt;</code> defines a data cell.</li>
+</ul>
+<pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Course&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Amina&lt;/td&gt;
+    &lt;td&gt;HTML&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+<h3>9.3 Table Head, Body and Footer</h3>
+<p>
+The <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code> and
+<code>&lt;tfoot&gt;</code> elements group different parts of a table.
+They improve structure and can help browsers and assistive technologies
+interpret tabular data.
+</p>
+<pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Item&lt;/th&gt;
+      &lt;th&gt;Price&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;HTML Course&lt;/td&gt;
+      &lt;td&gt;20,000 TZS&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Total&lt;/td&gt;
+      &lt;td&gt;20,000 TZS&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+
+<h3>9.4 Table Captions</h3>
+<p>
+The <code>&lt;caption&gt;</code> element provides a title or short
+description for a table.
+</p>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;Student Examination Results&lt;/caption&gt;
+  ...
+&lt;/table&gt;</code></pre>
+
+<h3>9.5 Rowspan and Colspan</h3>
+<p>
+The <code>colspan</code> attribute allows a cell to span multiple columns.
+The <code>rowspan</code> attribute allows a cell to span multiple rows.
+</p>
+<pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th colspan="2"&gt;Student Details&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Name&lt;/td&gt;
+    &lt;td&gt;Amina&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+<h3>9.6 Accessible Table Headers</h3>
+<p>
+Use <code>&lt;th&gt;</code> for header cells. The <code>scope</code>
+attribute can identify whether a header applies to a row or column.
+Complex tables may need additional relationships to communicate their
+structure clearly.
+</p>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;Course Fees&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;Course&lt;/th&gt;
+    &lt;th scope="col"&gt;Fee&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th scope="row"&gt;HTML&lt;/th&gt;
+    &lt;td&gt;20,000 TZS&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+<h3>9.7 Styling Tables</h3>
+<p>
+HTML provides the structure of a table. CSS controls borders, spacing,
+colors, alignment and responsive presentation.
+</p>
+<pre><code>&lt;style&gt;
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+th {
+  background: #eef2ff;
+}
+&lt;/style&gt;</code></pre>
+
+<h3>9.8 Common Table Mistakes</h3>
+<ul>
+<li>Using tables for page layout.</li>
+<li>Omitting meaningful headers.</li>
+<li>Creating confusing merged cells.</li>
+<li>Failing to provide a caption where it would help users.</li>
+<li>Making wide tables unusable on mobile devices.</li>
+</ul>
+
+<h3>Chapter 9 Practical Exercise</h3>
+<p>Create a student results table with columns for name, registration number, course and score. Include a caption, header groups and at least three student records.</p>
+
+<div class="quiz" data-quiz="q9"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="9">
+I have completed Chapter 9
+</label>
+</section>
+
+<!-- CHAPTER 10 -->
+<section class="chapter" id="chapter10">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 10</span>
+<h2>HTML Forms and User Input</h2>
+<p>Collect structured information from users with form controls and built-in validation.</p>
+</div>
+
+<h3>10.1 What Is an HTML Form?</h3>
+<p>
+A form provides controls through which users can submit information.
+The <code>&lt;form&gt;</code> element groups the controls and defines
+how and where the data should be submitted.
+</p>
+
+<h3>10.2 Form Action and Method</h3>
+<p>
+The <code>action</code> attribute specifies the destination that processes
+the submission. The <code>method</code> attribute specifies the HTTP method,
+commonly GET or POST.
+</p>
+<pre><code>&lt;form action="/register" method="post"&gt;
+  ...
+&lt;/form&gt;</code></pre>
+<p>
+GET commonly sends data in the URL and is appropriate for many retrieval
+requests. POST sends data in the request body and is commonly used for
+submissions that create or change server-side data. Neither method alone
+provides confidentiality; use HTTPS.
+</p>
+
+<h3>10.3 Labels and Inputs</h3>
+<p>
+A <code>&lt;label&gt;</code> describes a form control. Connecting a label
+to its control with matching <code>for</code> and <code>id</code> values
+improves usability and accessibility.
+</p>
+<pre><code>&lt;label for="username"&gt;Username&lt;/label&gt;
+&lt;input type="text" id="username" name="username"&gt;</code></pre>
+
+<h3>10.4 Common Input Types</h3>
+<ul>
+<li><code>text</code> — ordinary text.</li>
+<li><code>email</code> — email address input.</li>
+<li><code>password</code> — masked password entry.</li>
+<li><code>number</code> — numeric input.</li>
+<li><code>tel</code> — telephone input.</li>
+<li><code>date</code> — date selection.</li>
+<li><code>checkbox</code> — independent selections.</li>
+<li><code>radio</code> — one choice from a named group.</li>
+<li><code>file</code> — file selection.</li>
+<li><code>submit</code> — form submission control.</li>
+</ul>
+<pre><code>&lt;input type="text" name="fullName"&gt;
+&lt;input type="email" name="email"&gt;
+&lt;input type="password" name="password"&gt;
+&lt;input type="date" name="birthDate"&gt;</code></pre>
+
+<h3>10.5 The Name Attribute</h3>
+<p>
+The <code>name</code> attribute identifies a control's data when a form
+is submitted. A control without a name is generally not included in the
+form data.
+</p>
+<pre><code>&lt;input type="text" name="full_name"&gt;</code></pre>
+
+<h3>10.6 Placeholder and Value</h3>
+<p>
+The <code>placeholder</code> attribute provides a short hint inside an
+empty control. It is not a replacement for a label.
+The <code>value</code> attribute sets the initial value of many controls.
+</p>
+<pre><code>&lt;label for="city"&gt;City&lt;/label&gt;
+&lt;input id="city" name="city"
+       placeholder="For example, Mwanza"&gt;</code></pre>
+
+<h3>10.7 Required and Validation Attributes</h3>
+<p>
+HTML provides built-in validation constraints, including
+<code>required</code>, <code>min</code>, <code>max</code>,
+<code>minlength</code>, <code>maxlength</code> and
+<code>pattern</code>.
+</p>
+<pre><code>&lt;input type="email" name="email" required&gt;
+&lt;input type="number" name="age" min="18" max="100"&gt;
+&lt;input type="text" minlength="3" maxlength="30"&gt;</code></pre>
+<div class="warning">
+Browser validation improves the user experience but does not replace
+server-side validation. Never trust submitted data without checking it
+on the server.
+</div>
+
+<h3>10.8 Radio Buttons and Checkboxes</h3>
+<p>
+Radio buttons with the same name form a group in which users normally
+choose one option. Checkboxes allow independent selections.
+</p>
+<pre><code>&lt;p&gt;Choose your level:&lt;/p&gt;
+&lt;label&gt;
+  &lt;input type="radio" name="level" value="beginner"&gt;
+  Beginner
+&lt;/label&gt;
+&lt;label&gt;
+  &lt;input type="radio" name="level" value="advanced"&gt;
+  Advanced
+&lt;/label&gt;
+
+&lt;p&gt;Choose interests:&lt;/p&gt;
+&lt;label&gt;
+  &lt;input type="checkbox" name="interest" value="html"&gt;
+  HTML
+&lt;/label&gt;</code></pre>
+
+<h3>10.9 Select and Textarea</h3>
+<p>
+The <code>&lt;select&gt;</code> element creates a selection control.
+The <code>&lt;textarea&gt;</code> element accepts multi-line text.
+</p>
+<pre><code>&lt;label for="course"&gt;Choose course&lt;/label&gt;
+&lt;select id="course" name="course"&gt;
+  &lt;option value="html"&gt;HTML&lt;/option&gt;
+  &lt;option value="css"&gt;CSS&lt;/option&gt;
+  &lt;option value="javascript"&gt;JavaScript&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;label for="message"&gt;Message&lt;/label&gt;
+&lt;textarea id="message" name="message"
+          rows="5"&gt;&lt;/textarea&gt;</code></pre>
+
+<h3>10.10 Fieldset and Legend</h3>
+<p>
+The <code>&lt;fieldset&gt;</code> element groups related controls.
+The <code>&lt;legend&gt;</code> element provides a caption for that group.
+</p>
+<pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Account Details&lt;/legend&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+&lt;/fieldset&gt;</code></pre>
+
+<h3>10.11 Buttons and Button Types</h3>
+<p>
+A button inside a form defaults to submit behavior in common HTML form
+contexts. Specify its type explicitly to avoid unintended submissions.
+</p>
+<pre><code>&lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+&lt;button type="reset"&gt;Reset Form&lt;/button&gt;
+&lt;button type="button"&gt;Run Action&lt;/button&gt;</code></pre>
+
+<h3>10.12 Complete Registration Form</h3>
+<pre><code>&lt;form action="/register" method="post"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Student Registration&lt;/legend&gt;
+
+    &lt;label for="fullName"&gt;Full Name&lt;/label&gt;
+    &lt;input type="text" id="fullName"
+           name="fullName" required&gt;
+
+    &lt;label for="emailAddress"&gt;Email&lt;/label&gt;
+    &lt;input type="email" id="emailAddress"
+           name="email" required&gt;
+
+    &lt;label for="course"&gt;Course&lt;/label&gt;
+    &lt;select id="course" name="course" required&gt;
+      &lt;option value=""&gt;Select course&lt;/option&gt;
+      &lt;option value="html"&gt;HTML&lt;/option&gt;
+      &lt;option value="css"&gt;CSS&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;button type="submit"&gt;Register&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+
+<h3>10.13 Security and Privacy</h3>
+<ul>
+<li>Use HTTPS for form submissions containing personal information.</li>
+<li>Validate all data on the server.</li>
+<li>Do not store passwords in plain text.</li>
+<li>Protect sensitive operations against unauthorized requests.</li>
+<li>Collect only information that is necessary.</li>
+</ul>
+
+<h3>Chapter 10 Practical Exercise</h3>
+<p>Build a student registration form with name, email, password, course selection, study level and a submit button. Add labels and appropriate validation constraints.</p>
+
+<div class="quiz" data-quiz="q10"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="10">
+I have completed Chapter 10
+</label>
+</section>
+
+<!-- CHAPTER 11 -->
+<section class="chapter" id="chapter11">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 11</span>
+<h2>Semantic HTML</h2>
+<p>Structure documents with meaningful elements that communicate the purpose of each content region.</p>
+</div>
+
+<h3>11.1 What Is Semantic HTML?</h3>
+<p>
+Semantic HTML uses elements whose names describe the meaning or role of
+their content. A semantic document is easier to understand, maintain and
+navigate with assistive technology.
+</p>
+<p>
+For example, <code>&lt;nav&gt;</code> describes a navigation region,
+while <code>&lt;main&gt;</code> identifies the dominant content of the page.
+</p>
+
+<h3>11.2 Header</h3>
+<p>
+The <code>&lt;header&gt;</code> element represents introductory content
+for a page or a section. It may contain a heading, logo or introductory links.
+</p>
+<pre><code>&lt;header&gt;
+  &lt;h1&gt;TechLearn Tanzania&lt;/h1&gt;
+  &lt;p&gt;Learn technology professionally.&lt;/p&gt;
+&lt;/header&gt;</code></pre>
+
+<h3>11.3 Navigation</h3>
+<p>
+The <code>&lt;nav&gt;</code> element represents a major group of
+navigation links.
+</p>
+<pre><code>&lt;nav aria-label="Main navigation"&gt;
+  &lt;a href="index.html"&gt;Home&lt;/a&gt;
+  &lt;a href="courses.html"&gt;Courses&lt;/a&gt;
+  &lt;a href="contact.html"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+<h3>11.4 Main Content</h3>
+<p>
+The <code>&lt;main&gt;</code> element represents the dominant content
+of the document. A page should generally have one visible main element.
+</p>
+<pre><code>&lt;main&gt;
+  &lt;h1&gt;HTML Masterclass&lt;/h1&gt;
+  &lt;p&gt;Welcome to the course.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+
+<h3>11.5 Section and Article</h3>
+<p>
+A <code>&lt;section&gt;</code> groups thematically related content.
+An <code>&lt;article&gt;</code> represents self-contained content that
+could be distributed or understood independently.
+</p>
+<pre><code>&lt;section&gt;
+  &lt;h2&gt;HTML Lessons&lt;/h2&gt;
+
+  &lt;article&gt;
+    &lt;h3&gt;Introduction to HTML&lt;/h3&gt;
+    &lt;p&gt;Learn the fundamentals of HTML.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+
+<h3>11.6 Aside</h3>
+<p>
+The <code>&lt;aside&gt;</code> element represents content indirectly
+related to the surrounding content, such as related resources or a sidebar.
+</p>
+
+<h3>11.7 Footer</h3>
+<p>
+The <code>&lt;footer&gt;</code> element represents footer information
+for a page or section. It may contain copyright information, contact links
+or related resources.
+</p>
+
+<h3>11.8 Figure and Figcaption</h3>
+<p>
+The <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code>
+elements group self-contained media and its caption.
+</p>
+
+<h3>11.9 Complete Semantic Layout</h3>
+<pre><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;TechLearn Tanzania&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;nav aria-label="Main navigation"&gt;
+    &lt;a href="index.html"&gt;Home&lt;/a&gt;
+    &lt;a href="courses.html"&gt;Courses&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;main&gt;
+    &lt;article&gt;
+      &lt;h2&gt;Learning HTML&lt;/h2&gt;
+      &lt;p&gt;HTML gives structure to web content.&lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;aside&gt;
+      &lt;h2&gt;Related Lessons&lt;/h2&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Copyright 2026 TechLearn Tanzania.&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+
+<h3>11.10 Semantic HTML vs Generic Containers</h3>
+<p>
+A <code>div</code> is appropriate when no more meaningful element fits.
+Do not replace every div with a semantic element simply to make the page
+look more advanced. Select elements based on the content's actual purpose.
+</p>
+
+<h3>Chapter 11 Practical Exercise</h3>
+<p>Build a blog page using header, nav, main, article, section, aside and footer. Include meaningful headings and navigation labels.</p>
+
+<div class="quiz" data-quiz="q11"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="11">
+I have completed Chapter 11
+</label>
+</section>
+
+<!-- CHAPTER 12 -->
+<section class="chapter" id="chapter12">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 12</span>
+<h2>HTML Audio and Video</h2>
+<p>Embed multimedia resources with native browser controls and accessible alternatives.</p>
+</div>
+
+<h3>12.1 The Audio Element</h3>
+<p>
+The <code>&lt;audio&gt;</code> element embeds sound content.
+The <code>controls</code> attribute asks the browser to display playback controls.
+</p>
+<pre><code>&lt;audio controls&gt;
+  &lt;source src="lesson.mp3" type="audio/mpeg"&gt;
+  Your browser does not support audio playback.
+&lt;/audio&gt;</code></pre>
+
+<h3>12.2 Multiple Audio Sources</h3>
+<p>
+Multiple source elements can provide alternative formats. The browser
+selects a supported source.
+</p>
+<pre><code>&lt;audio controls&gt;
+  &lt;source src="lesson.ogg" type="audio/ogg"&gt;
+  &lt;source src="lesson.mp3" type="audio/mpeg"&gt;
+  Your browser does not support audio.
+&lt;/audio&gt;</code></pre>
+
+<h3>12.3 The Video Element</h3>
+<p>
+The <code>&lt;video&gt;</code> element embeds video. Common attributes
+include <code>controls</code>, <code>width</code>, <code>height</code>,
+<code>poster</code>, <code>muted</code> and <code>playsinline</code>.
+</p>
+<pre><code>&lt;video controls width="640" poster="preview.jpg"&gt;
+  &lt;source src="lesson.mp4" type="video/mp4"&gt;
+  Your browser does not support video.
+&lt;/video&gt;</code></pre>
+
+<h3>12.4 Captions and Subtitles</h3>
+<p>
+The <code>&lt;track&gt;</code> element supplies timed text tracks,
+including subtitles and captions. Captions can provide speech and relevant
+sound information for users who cannot hear the audio.
+</p>
+<pre><code>&lt;video controls&gt;
+  &lt;source src="lesson.mp4" type="video/mp4"&gt;
+  &lt;track src="captions-en.vtt"
+         kind="captions"
+         srclang="en"
+         label="English"
+         default&gt;
+&lt;/video&gt;</code></pre>
+
+<h3>12.5 Autoplay and Muted Playback</h3>
+<p>
+Autoplay behavior is controlled by browser policies. Audio that plays
+automatically can be disruptive. If autoplay is genuinely necessary,
+muted playback is more likely to be permitted, but users should remain
+in control of media.
+</p>
+<pre><code>&lt;video autoplay muted loop playsinline&gt;
+  &lt;source src="background.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+
+<h3>12.6 Embedding External Media</h3>
+<p>
+The <code>&lt;iframe&gt;</code> element can embed another browsing context,
+such as a video player provided by a third-party service. Only embed
+trusted sources and configure appropriate privacy and security settings.
+</p>
+<pre><code>&lt;iframe
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="HTML Lesson Video"
+  width="560"
+  height="315"
+  loading="lazy"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre>
+
+<h3>12.7 Multimedia Performance</h3>
+<ul>
+<li>Compress media to an appropriate quality.</li>
+<li>Provide alternative formats where useful.</li>
+<li>Use captions and transcripts.</li>
+<li>Do not autoplay distracting audio.</li>
+<li>Use lazy loading for appropriate off-screen embedded content.</li>
+</ul>
+
+<h3>Chapter 12 Practical Exercise</h3>
+<p>Create a lesson page with an audio explanation and a video lesson. Add meaningful fallback text, video captions and a descriptive title for any embedded player.</p>
+
+<div class="quiz" data-quiz="q12"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="12">
+I have completed Chapter 12
+</label>
+</section>
+
+<!-- CHAPTER 13 -->
+<section class="chapter" id="chapter13">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 13</span>
+<h2>HTML Metadata and SEO Basics</h2>
+<p>Prepare web documents for search engines, browsers and content-sharing systems.</p>
+</div>
+
+<h3>13.1 What Is Metadata?</h3>
+<p>
+Metadata is information about a document rather than its main visible
+content. HTML metadata is commonly placed in the document head using
+elements such as <code>title</code>, <code>meta</code> and <code>link</code>.
+</p>
+
+<h3>13.2 Page Titles</h3>
+<p>
+The title element identifies the document in browser tabs and may appear
+as the title of a search result. Each important page should have a clear,
+descriptive title that reflects its actual content.
+</p>
+<pre><code>&lt;title&gt;HTML Masterclass for Beginners | TechLearn Tanzania&lt;/title&gt;</code></pre>
+
+<h3>13.3 Meta Description</h3>
+<p>
+A meta description summarizes a page. Search engines may use it as a
+snippet, although they can choose other text from the page when that is
+more relevant to a query.
+</p>
+<pre><code>&lt;meta name="description"
+content="Learn HTML with structured lessons, examples and practical projects."&gt;</code></pre>
+
+<h3>13.4 Robots Metadata</h3>
+<p>
+The robots metadata can communicate indexing and link-following preferences
+to compliant search engine crawlers. It does not replace access controls
+or security measures.
+</p>
+<pre><code>&lt;meta name="robots" content="index, follow"&gt;</code></pre>
+
+<h3>13.5 Canonical URLs</h3>
+<p>
+A canonical link identifies the preferred URL for substantially duplicate
+or similar pages. Correct canonicalization can help consolidate indexing
+signals, but it should point to the intended canonical resource.
+</p>
+<pre><code>&lt;link rel="canonical"
+href="https://example.com/html-course.html"&gt;</code></pre>
+
+<h3>13.6 Open Graph Metadata</h3>
+<p>
+Open Graph metadata provides information used by many social platforms
+when displaying shared links.
+</p>
+<pre><code>&lt;meta property="og:title"
+content="HTML Masterclass | TechLearn Tanzania"&gt;
+&lt;meta property="og:description"
+content="Learn HTML step by step."&gt;
+&lt;meta property="og:image"
+content="https://example.com/images/html-course.jpg"&gt;
+&lt;meta property="og:type" content="website"&gt;</code></pre>
+
+<h3>13.7 Structured Data</h3>
+<p>
+Structured data provides machine-readable information about a page.
+Search engines may use supported structured data to understand content
+and determine eligibility for certain search appearances. Correct markup
+does not guarantee a rich result.
+</p>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "HTML Masterclass",
+  "description": "A structured HTML learning course",
+  "provider": {
+    "@type": "Organization",
+    "name": "TechLearn Tanzania"
+  }
+}
+&lt;/script&gt;</code></pre>
+
+<h3>13.8 Heading Structure and Search</h3>
+<p>
+Use headings to organize the actual content into a clear hierarchy.
+A useful heading structure helps readers understand the page. Do not
+choose heading levels merely because of their default visual size.
+</p>
+
+<h3>13.9 Search Engine Optimization Principles</h3>
+<ul>
+<li>Publish useful, original and accurate content.</li>
+<li>Use descriptive page titles and headings.</li>
+<li>Make important content accessible through crawlable links.</li>
+<li>Optimize images and page performance.</li>
+<li>Use descriptive URLs where practical.</li>
+<li>Ensure mobile usability and accessibility.</li>
+<li>Avoid keyword stuffing and misleading metadata.</li>
+</ul>
+
+<h3>13.10 Sitemap and Search Console</h3>
+<p>
+A sitemap can help search engines discover important URLs. Search Console
+can help site owners monitor indexing, search performance and technical
+issues. Submitting a sitemap does not guarantee that every URL will be
+indexed.
+</p>
+
+<h3>Chapter 13 Practical Exercise</h3>
+<p>Prepare a metadata section for an HTML course page. Include a title, description, canonical URL and social sharing metadata. Ensure all URLs refer to real resources on your own website.</p>
+
+<div class="quiz" data-quiz="q13"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="13">
+I have completed Chapter 13
+</label>
+</section>
+
+<!-- CHAPTER 14 -->
+<section class="chapter" id="chapter14">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 14</span>
+<h2>HTML Accessibility</h2>
+<p>Build documents that can be understood and operated by people with different abilities and technologies.</p>
+</div>
+
+<h3>14.1 What Is Web Accessibility?</h3>
+<p>
+Web accessibility means designing and developing websites so that people
+with disabilities can perceive, understand, navigate and interact with
+digital content. Accessibility benefits many users, including people using
+mobile devices or temporary assistive tools.
+</p>
+
+<h3>14.2 Semantic HTML and Accessibility</h3>
+<p>
+Native HTML elements provide built-in meaning and behavior. A real button,
+for example, supports keyboard interaction by default. A generic div
+does not automatically provide the same behavior.
+</p>
+<pre><code>&lt;button type="button"&gt;Open Menu&lt;/button&gt;</code></pre>
+
+<h3>14.3 Alternative Text for Images</h3>
+<p>
+Informative images should have alternative text that communicates their
+relevant purpose. Decorative images should generally use an empty alt
+attribute so assistive technology can skip them.
+</p>
+<pre><code>&lt;img src="diagram.png"
+     alt="HTML document structure diagram"&gt;
+
+&lt;img src="decoration.png" alt=""&gt;</code></pre>
+
+<h3>14.4 Accessible Forms</h3>
+<p>
+Every form control should have a clear accessible name. Visible labels,
+help text and understandable error messages help users complete forms.
+</p>
+<pre><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input id="email" name="email" type="email"
+       aria-describedby="emailHelp" required&gt;
+&lt;small id="emailHelp"&gt;
+  Enter an address you can access.
+&lt;/small&gt;</code></pre>
+
+<h3>14.5 Keyboard Navigation</h3>
+<p>
+Users should be able to reach and operate interactive controls using a
+keyboard. Preserve a visible focus indicator and use a logical focus order.
+Avoid positive tabindex values that create confusing custom sequences.
+</p>
+
+<h3>14.6 Heading Hierarchy</h3>
+<p>
+Headings should communicate the organization of a document. Use heading
+levels in a meaningful hierarchy rather than selecting them solely for
+their appearance.
+</p>
+
+<h3>14.7 ARIA Basics</h3>
+<p>
+Accessible Rich Internet Applications (ARIA) attributes can communicate
+roles, names and states for custom interfaces. Native HTML should be
+preferred whenever it already provides the required semantics and behavior.
+ARIA does not automatically make an inaccessible interaction accessible.
+</p>
+<pre><code>&lt;button aria-expanded="false"
+        aria-controls="menu"&gt;
+  Menu
+&lt;/button&gt;
+
+&lt;nav id="menu" hidden&gt;
+  &lt;a href="index.html"&gt;Home&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+<h3>14.8 Color and Contrast</h3>
+<p>
+Do not rely on color alone to communicate meaning. Text and controls should
+have sufficient contrast against their backgrounds. Provide additional
+indicators such as text, icons or patterns when communicating status.
+</p>
+
+<h3>14.9 Multimedia Accessibility</h3>
+<ul>
+<li>Provide captions for relevant speech and sounds in videos.</li>
+<li>Provide transcripts for audio content when appropriate.</li>
+<li>Make media controls keyboard accessible.</li>
+<li>Avoid flashing content that can trigger seizures.</li>
+</ul>
+
+<h3>14.10 Accessibility Testing</h3>
+<p>
+Test pages using keyboard navigation, browser accessibility tools and
+screen reader testing where possible. Automated tools can identify some
+issues, but they cannot replace human evaluation.
+</p>
+
+<h3>Chapter 14 Practical Exercise</h3>
+<p>Review an existing webpage. Improve its heading structure, image alternative text, form labels, keyboard accessibility and color contrast.</p>
+
+<div class="quiz" data-quiz="q14"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="14">
+I have completed Chapter 14
+</label>
+</section>
+
+<!-- CHAPTER 15 -->
+<section class="chapter" id="chapter15">
+<div class="chapter-heading">
+<span class="chapter-number">CHAPTER 15</span>
+<h2>Practical HTML Projects</h2>
+<p>Apply your knowledge to complete realistic projects and build a foundation for advanced web development.</p>
+</div>
+
+<h3>15.1 Project One: Personal Portfolio</h3>
+<p>
+A portfolio introduces you, presents your skills and shows examples of
+your work. It should have clear navigation, meaningful sections and
+contact information.
+</p>
+<pre><code>&lt;header&gt;
+  &lt;h1&gt;My Portfolio&lt;/h1&gt;
+  &lt;nav aria-label="Main navigation"&gt;
+    &lt;a href="#about"&gt;About&lt;/a&gt;
+    &lt;a href="#projects"&gt;Projects&lt;/a&gt;
+    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section id="about"&gt;
+    &lt;h2&gt;About Me&lt;/h2&gt;
+    &lt;p&gt;I am learning web development.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section id="projects"&gt;
+    &lt;h2&gt;My Projects&lt;/h2&gt;
+    &lt;article&gt;
+      &lt;h3&gt;My First Website&lt;/h3&gt;
+      &lt;p&gt;A website built using HTML.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/section&gt;
+
+  &lt;section id="contact"&gt;
+    &lt;h2&gt;Contact&lt;/h2&gt;
+    &lt;a href="mailto:me@example.com"&gt;Email Me&lt;/a&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Copyright 2026&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+<h3>15.2 Project Two: Student Registration Page</h3>
+<p>
+Build a structured registration form with personal information, course
+selection, study level and appropriate validation. Consider privacy and
+secure server-side processing when turning it into a real registration system.
+</p>
+
+<h3>15.3 Project Three: Course Information Website</h3>
+<p>
+Create a course page containing a description, learning objectives,
+course outline, instructor information, frequently asked questions and
+a registration link.
+</p>
+
+<h3>15.4 Project Four: Product Information Page</h3>
+<p>
+Build a product page using images, headings, descriptions, feature lists,
+a comparison table and a purchase or enquiry action.
+</p>
+
+<h3>15.5 Project Five: Educational Article</h3>
+<p>
+Create an educational article with a meaningful title, table of contents,
+sections, images, quotations, code examples and related resources.
+</p>
+
+<h3>15.6 Project Quality Checklist</h3>
+<ul>
+<li>Use a valid HTML document structure.</li>
+<li>Use semantic elements appropriately.</li>
+<li>Give informative images meaningful alternative text.</li>
+<li>Ensure links have useful destinations.</li>
+<li>Label form controls correctly.</li>
+<li>Check heading hierarchy and keyboard navigation.</li>
+<li>Test the page on mobile and desktop screens.</li>
+<li>Check for broken links and missing resources.</li>
+</ul>
+
+<h3>15.7 Final HTML Challenge</h3>
+<p>
+Build a multi-page educational website with a home page, about page,
+course page and contact page. Connect the pages with navigation links.
+Include at least one form, one table, an image gallery, a semantic article
+and a multimedia example.
+</p>
+
+<h3>Final Project Assessment</h3>
+<p>
+Your final project should demonstrate that you can structure web content,
+choose suitable HTML elements, connect pages, collect user input and
+produce accessible documents.
+</p>
+
+<div class="quiz" data-quiz="q15"></div>
+<label class="complete-label">
+<input type="checkbox" class="complete" data-chapter="15">
+I have completed Chapter 15
+</label>
+</section>
+
+<!-- HTML PLAYGROUND -->
+<section class="chapter" id="playground">
+<div class="chapter-heading">
+<span class="chapter-number">PRACTICAL LAB</span>
+<h2>Interactive HTML Playground</h2>
+<p>Write HTML code, run it and observe the browser output.</p>
+</div>
+<div class="playground">
+<textarea id="htmlEditor" spellcheck="false"><h1>Hello, TechLearn!</h1>
+<p>I am learning HTML.</p>
+<button>Click Me</button></textarea>
+<button class="action-button" id="runCode">Run Code</button>
+<button class="action-button" id="resetCode">Reset</button>
+<h3>Live Preview</h3>
+<iframe id="htmlPreview" title="HTML code preview" sandbox=""></iframe>
+</div>
+<div class="note">
+<strong>Safety:</strong> The playground runs in a sandboxed preview.
+Do not paste code from unknown sources into any editor.
+</div>
+</section>
+
+</main>
+</div>
+
+<footer id="projects">
+  <h2>TechLearn Tanzania</h2>
+  <p>Learn Technology. Build Skills. Create the Future.</p>
+  <p>© 2026 TechLearn Tanzania. All rights reserved.</p>
+</footer>
+
+<script>
+const quizQuestions = {
+q1:[
+{q:"What does HTML stand for?",o:["HyperText Markup Language","HighText Machine Language","Hyper Transfer Main Language"],a:0},
+{q:"What is the main purpose of HTML?",o:["Style a page","Structure web content","Manage a database"],a:1},
+{q:"Which language controls visual presentation?",o:["CSS","HTML","SQL"],a:0},
+{q:"Which language adds browser interactivity?",o:["HTML","CSS","JavaScript"],a:2},
+{q:"Which file extension is commonly used for HTML?",o:[".css",".html",".java"],a:1}
+],
+q2:[
+{q:"What does DOCTYPE do?",o:["Declares the document type","Creates a heading","Adds a paragraph"],a:0},
+{q:"Which element is the root of an HTML document?",o:["body","head","html"],a:2},
+{q:"Where does page content usually appear?",o:["head","body","title"],a:1},
+{q:"Which element defines the browser tab title?",o:["title","meta","header"],a:0},
+{q:"Which metadata helps with mobile viewport sizing?",o:["charset","description","viewport"],a:2}
+],
+q3:[
+{q:"Which tag opens a paragraph?",o:["<p>","</p>","<paragraph>"],a:0},
+{q:"Which of these is a void element?",o:["<div>","<img>","<p>"],a:1},
+{q:"What is nesting?",o:["Deleting tags","Placing elements inside other elements","Changing colors"],a:1},
+{q:"Which tag closes an h1 element?",o:["<h1>","</h1>","<close>"],a:1},
+{q:"Which element is a generic inline container?",o:["div","section","span"],a:2}
+],
+q4:[
+{q:"Where are HTML attributes written?",o:["Inside the opening tag","Only in the closing tag","Outside the element"],a:0},
+{q:"Which attribute provides an image text alternative?",o:["src","alt","width"],a:1},
+{q:"Which attribute identifies a unique element?",o:["class","style","id"],a:2},
+{q:"Which is a boolean attribute?",o:["href","required","src"],a:1},
+{q:"Which attribute defines a link destination?",o:["href","alt","lang"],a:0}
+],
+q5:[
+{q:"Which element represents strong importance?",o:["<b>","<strong>","<small>"],a:1},
+{q:"Which element represents stress emphasis?",o:["<em>","<mark>","<del>"],a:0},
+{q:"Which element highlights text?",o:["<i>","<mark>","<sub>"],a:1},
+{q:"Which element displays subscript?",o:["<sup>","<small>","<sub>"],a:2},
+{q:"Which element represents a block quotation?",o:["<q>","<blockquote>","<code>"],a:1}
+],
+q6:[
+{q:"Which element creates a hyperlink?",o:["<a>","<link>","<href>"],a:0},
+{q:"Which attribute specifies a link destination?",o:["src","href","alt"],a:1},
+{q:"What does #contact refer to?",o:["An external website","An element with id contact","An image"],a:1},
+{q:"Which value opens a link in a new browsing context?",o:["_self","_blank","_parentonly"],a:1},
+{q:"Which scheme is used for email links?",o:["tel:","mailto:","email:"],a:1}
+],
+q7:[
+{q:"Which element creates an unordered list?",o:["<ol>","<ul>","<li>"],a:1},
+{q:"Which element creates an ordered list?",o:["<ol>","<dl>","<ul>"],a:0},
+{q:"Which element defines a list item?",o:["<item>","<li>","<dt>"],a:1},
+{q:"Which element contains description list terms?",o:["<dd>","<dt>","<dl>"],a:1},
+{q:"Which list is suitable for numbered instructions?",o:["Ordered list","Unordered list","Description list"],a:0}
+],
+q8:[
+{q:"Which element embeds an image?",o:["<picture>","<img>","<image>"],a:1},
+{q:"Which attribute identifies an image resource?",o:["href","src","alt"],a:1},
+{q:"What is the purpose of alt text?",o:["Describe the image's relevant content","Change image size","Add a border"],a:0},
+{q:"Which attribute can defer off-screen image loading?",o:["loading","defer","async"],a:0},
+{q:"Which element groups an image with a caption?",o:["<figure>","<caption>","<fig>"],a:0}
+],
+q9:[
+{q:"Which element creates a table row?",o:["<td>","<tr>","<th>"],a:1},
+{q:"Which element defines a header cell?",o:["<th>","<td>","<head>"],a:0},
+{q:"Which attribute merges columns?",o:["rowspan","colspan","merge"],a:1},
+{q:"Which element provides a table title?",o:["<caption>","<title>","<label>"],a:0},
+{q:"Should tables be used for general page layout?",o:["Yes","No","Only on mobile"],a:1}
+],
+q10:[
+{q:"Which element creates a form?",o:["<input>","<form>","<fieldset>"],a:1},
+{q:"Which attribute identifies submitted form data?",o:["name","placeholder","style"],a:0},
+{q:"Which input type is suitable for email?",o:["text","email","urlonly"],a:1},
+{q:"What does required do?",o:["Makes a field mandatory","Hides a field","Deletes a field"],a:0},
+{q:"Does browser validation replace server validation?",o:["Yes","No","Only for email"],a:1}
+],
+q11:[
+{q:"Which element represents main page content?",o:["<main>","<aside>","<footer>"],a:0},
+{q:"Which element is suitable for major navigation?",o:["<nav>","<div>","<span>"],a:0},
+{q:"Which element represents self-contained content?",o:["<article>","<br>","<strong>"],a:0},
+{q:"What does semantic HTML communicate?",o:["Meaning and purpose","Only colors","Only animations"],a:0},
+{q:"Which element represents footer information?",o:["<bottom>","<footer>","<end>"],a:1}
+],
+q12:[
+{q:"Which element embeds audio?",o:["<sound>","<audio>","<music>"],a:1},
+{q:"Which element embeds video?",o:["<video>","<media>","<movie>"],a:0},
+{q:"Which element provides subtitle tracks?",o:["<track>","<caption>","<text>"],a:0},
+{q:"What is the purpose of controls?",o:["Show playback controls","Automatically download media","Hide the video"],a:0},
+{q:"What can provide text alternatives for video audio?",o:["Captions","Borders","Colors"],a:0}
+],
+q13:[
+{q:"Where is most HTML metadata placed?",o:["head","footer","main"],a:0},
+{q:"Which element defines the document title?",o:["<meta>","<title>","<h1>"],a:1},
+{q:"What is a canonical URL used for?",o:["Identify a preferred URL","Add an image","Create a form"],a:0},
+{q:"Does structured data guarantee rich search results?",o:["Yes","No","Only on mobile"],a:1},
+{q:"What is the purpose of a sitemap?",o:["Help discovery of site URLs","Style a page","Validate passwords"],a:0}
+],
+q14:[
+{q:"What is the goal of web accessibility?",o:["Exclude users","Make content usable by people with different abilities","Only improve colors"],a:1},
+{q:"Which attribute provides image alternative text?",o:["alt","title","width"],a:0},
+{q:"What should form controls have?",o:["Meaningful labels","Only placeholders","No names"],a:0},
+{q:"Should keyboard users be able to navigate controls?",o:["Yes","No","Only on desktop"],a:0},
+{q:"Does ARIA automatically fix inaccessible design?",o:["Yes","No","Always"],a:1}
+],
+q15:[
+{q:"Which element represents the main content area?",o:["<main>","<head>","<title>"],a:0},
+{q:"Which element is appropriate for a standalone blog post?",o:["<article>","<span>","<br>"],a:0},
+{q:"What should be tested before publishing?",o:["Links and mobile layout","Only the title","Only colors"],a:0},
+{q:"What is the purpose of a portfolio?",o:["Showcase skills and work","Store passwords","Replace a browser"],a:0},
+{q:"What is a good final project practice?",o:["Use semantic and accessible HTML","Ignore errors","Use tables for layout"],a:0}
+]
+};
+
+
+const SUPABASE_URL = "https://afwsnowjrpbpffnseprd.supabase.co";
+
+// Weka Publishable Key ileile iliyotumika kwenye register.html.
+// Usitumie Secret Key.
+const SUPABASE_KEY = "sb_publishable_grF95_eRB6wMTDqsT1qXkg_PgRgm9dm";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const progressKey = "techlearn_html_masterclass_progress_v2";
+const checkboxes = [...document.querySelectorAll(".complete")];
+
+let currentUser = null;
+let saveQueue = Promise.resolve();
+
+function updateProgress() {
+  const completed = checkboxes.filter(box => box.checked).length;
+  const total = checkboxes.length;
+  const percentage = total
+    ? Math.round((completed / total) * 100)
+    : 0;
+
+  document.getElementById("progressText").textContent =
+    percentage + "% completed (" + completed + "/" + total + " chapters)";
+
+  document.getElementById("progressBar").style.width =
+    percentage + "%";
+}
+
+function saveLocalProgress() {
+  const state = checkboxes.map(box => box.checked);
+
+  try {
+    localStorage.setItem(progressKey, JSON.stringify(state));
+  } catch (error) {
+    console.warn("Local progress could not be saved.", error);
+  }
+}
+
+function saveProgress() {
+  saveLocalProgress();
+  updateProgress();
+
+  if (!currentUser) return;
+
+  saveQueue = saveQueue.then(async () => {
+    const now = new Date().toISOString();
+
+    const rows = checkboxes.map((box, index) => ({
+      user_id: currentUser.id,
+      course_slug: "html",
+      lesson_id: `chapter-${index + 1}`,
+      completed: box.checked,
+      completed_at: box.checked ? now : null,
+      updated_at: now
+    }));
+
+    const { error } = await supabaseClient
+      .from("lesson_progress")
+      .upsert(rows, {
+        onConflict: "user_id,course_slug,lesson_id"
+      });
+
+    if (error) {
+      console.error("Supabase progress save failed:", error);
+    } else {
+      console.log("HTML progress saved successfully.");
+    }
+  }).catch(error => {
+    console.error("Progress synchronization failed:", error);
+  });
+
+  return saveQueue;
+}
+
+function loadLocalProgress() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(progressKey) || "[]"
+    );
+
+    checkboxes.forEach((box, index) => {
+      box.checked = saved[index] === true;
+    });
+  } catch (error) {
+    console.warn("Local progress could not be loaded.", error);
+  }
+}
+
+async function loadProgress() {
+  // Show locally saved progress first.
+  loadLocalProgress();
+
+  if (!currentUser) {
+    updateProgress();
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("lesson_progress")
+    .select("lesson_id, completed")
+    .eq("user_id", currentUser.id)
+    .eq("course_slug", "html");
+
+  if (error) {
+    console.error("Could not load cloud progress:", error);
+    updateProgress();
+    return;
+  }
+
+  const completedIds = new Set(
+    data
+      .filter(row => row.completed === true)
+      .map(row => row.lesson_id)
+  );
+
+  checkboxes.forEach((box, index) => {
+    box.checked = completedIds.has(`chapter-${index + 1}`);
+  });
+
+  saveLocalProgress();
+  updateProgress();
+}
+
+checkboxes.forEach(box => {
+  box.addEventListener("change", saveProgress);
+});
+
+async function initializeProgressSync() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error("Could not check login session:", error);
+    await loadProgress();
+    return;
+  }
+
+  currentUser = data.session?.user || null;
+
+  await loadProgress();
+}
+
+
+function buildQuiz(container,key){
+  const questions=quizQuestions[key];
+  if(!questions)return;
+
+  let current=0;
+  let score=0;
+  let answered=false;
+
+  function render(){
+    answered=false;
+    const item=questions[current];
+    container.innerHTML="";
+
+    const heading=document.createElement("div");
+    heading.className="quiz-question";
+    heading.textContent="Question "+(current+1)+" of "+questions.length;
+    container.appendChild(heading);
+
+    const question=document.createElement("p");
+    question.textContent=item.q;
+    container.appendChild(question);
+
+    item.o.forEach((option,index)=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="quiz-option";
+      button.textContent=option;
+      button.addEventListener("click",()=>{
+        if(answered)return;
+        answered=true;
+        if(index===item.a){
+          score++;
+          button.classList.add("correct");
+        }else{
+          button.classList.add("wrong");
+          const buttons=container.querySelectorAll(".quiz-option");
+          buttons[item.a].classList.add("correct");
+        }
+        nextButton.disabled=false;
+        nextButton.textContent=current===questions.length-1?"See Results":"Next Question";
+      });
+      container.appendChild(button);
+    });
+
+    const nextButton=document.createElement("button");
+    nextButton.type="button";
+    nextButton.className="quiz-button";
+    nextButton.textContent="Choose an answer";
+    nextButton.disabled=true;
+    nextButton.addEventListener("click",()=>{
+      if(!answered)return;
+      if(current<questions.length-1){
+        current++;
+        render();
+      }else{
+        showResult();
+      }
+    });
+    container.appendChild(nextButton);
+  }
+
+  function showResult(){
+    container.innerHTML="";
+    const percentage=Math.round(score/questions.length*100);
+    const result=document.createElement("div");
+    result.className="quiz-result";
+    result.textContent="Your score: "+score+"/"+questions.length+
+      " ("+percentage+"%). "+
+      (percentage>=80?"Excellent work!":
+       percentage>=50?"Good effort. Review and try again.":"Keep learning and try again.");
+    container.appendChild(result);
+
+    const retry=document.createElement("button");
+    retry.type="button";
+    retry.className="quiz-button";
+    retry.textContent="Try Again";
+    retry.addEventListener("click",()=>{
+      current=0;
+      score=0;
+      render();
+    });
+    container.appendChild(retry);
+  }
+
+  render();
+}
+
+document.querySelectorAll(".quiz").forEach(container=>{
+  buildQuiz(container,container.dataset.quiz);
+});
+
+const editor=document.getElementById("htmlEditor");
+const preview=document.getElementById("htmlPreview");
+const initialCode=editor.value;
+
+function runHTML(){
+  preview.srcdoc=editor.value;
+}
+
+document.getElementById("runCode").addEventListener("click",runHTML);
+
+document.getElementById("resetCode").addEventListener("click",()=>{
+  editor.value=initialCode;
+  runHTML();
+});
+
+runHTML();
+initializeProgressSync();
+</script>
+
+</body>
+</html>

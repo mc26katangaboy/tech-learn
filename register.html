@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jisajili TechLearn Tanzania na anza kujifunza teknolojia.">
+  <meta name="theme-color" content="#101a35">
+  <title>Student Registration | TechLearn Tanzania</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #263d75, transparent 40%),
+        linear-gradient(135deg, #0b1228, #101a35 60%, #172b50);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 470px;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #00d4ff, #536dfe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      font-weight: bold;
+      color: #07152c;
+    }
+
+    .brand h1 {
+      font-size: 27px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 span {
+      color: #00d4ff;
+    }
+
+    .brand p {
+      color: #aab8d4;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .register-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 20px;
+      padding: 30px 25px;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.3);
+      backdrop-filter: blur(15px);
+    }
+
+    .register-card h2 {
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #aab8d4;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #dce6fa;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 10px;
+      border: 1px solid #344568;
+      outline: none;
+      background: #111e3a;
+      color: #fff;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #00d4ff;
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.12);
+    }
+
+    input::placeholder {
+      color: #71809e;
+    }
+
+    .password-note {
+      color: #8fa2c4;
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .register-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00d4ff, #536dfe);
+      color: #07152c;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 7px;
+      transition: 0.2s;
+    }
+
+    .register-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,212,255,0.2);
+    }
+
+    .register-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 17px;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      display: block;
+      background: rgba(20,184,110,0.13);
+      border: 1px solid #159b67;
+      color: #8ff0c2;
+    }
+
+    .message.error {
+      display: block;
+      background: rgba(255,70,70,0.12);
+      border: 1px solid #bd4545;
+      color: #ffaaaa;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 22px;
+      color: #aab8d4;
+      font-size: 14px;
+    }
+
+    .login-link a,
+    .back-link {
+      color: #00d4ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 23px;
+      font-size: 13px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #71809e;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 480px) {
+      .register-card {
+        padding: 25px 19px;
+      }
+
+      .brand h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="brand">
+      <div class="brand-icon">T</div>
+      <h1>TechLearn <span>Tanzania</span></h1>
+      <p>Learn Today. Build Tomorrow.</p>
+    </header>
+
+    <section class="register-card">
+
+      <h2>Create Your Account</h2>
+
+      <p class="subtitle">
+        Jiunge na TechLearn Tanzania na anza safari yako
+        ya kujifunza programming na teknolojia.
+      </p>
+
+      <form id="registerForm">
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+            minlength="2"
+            maxlength="100"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="example@email.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          >
+          <p class="password-note">
+            Password lazima iwe na angalau herufi 8.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Repeat your password"
+            autocomplete="new-password"
+            required
+          >
+        </div>
+
+        <button type="submit" class="register-btn" id="registerBtn">
+          Create Account
+        </button>
+
+        <div id="message" class="message" role="status"
+             aria-live="polite"></div>
+
+      </form>
+
+      <p class="login-link">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+
+    </section>
+
+    <a href="index.html" class="back-link">
+      ← Back to Homepage
+    </a>
+
+    <footer class="footer">
+      © 2026 TechLearn Tanzania. All Rights Reserved.
+    </footer>
+
+  </main>
+
+  <script>
+    // SUPABASE CONFIGURATION
+    // Tutaweka taarifa zako halisi katika hatua inayofuata.
+
+    const SUPABASE_URL = "https://afwsnowjrpbpffnseprd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_grF95_eRB6wMTDqsT1qXkg_PgRgm9dm";
+
+    
+    const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL.trim(),
+  SUPABASE_ANON_KEY.trim()
+);
+
+    const form = document.getElementById("registerForm");
+    const registerBtn = document.getElementById("registerBtn");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const fullName = document.getElementById("fullName")
+        .value.trim();
+
+      const email = document.getElementById("email")
+        .value.trim();
+
+      const password = document.getElementById("password")
+        .value;
+
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      message.className = "message";
+
+      if (fullName.length < 2) {
+        showMessage("Tafadhali ingiza jina lako kamili.", "error");
+        return;
+      }
+
+      if (password.length < 8) {
+        showMessage(
+          "Password lazima iwe na angalau herufi 8.",
+          "error"
+        );
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage(
+          "Password hazifanani. Tafadhali hakiki tena.",
+          "error"
+        );
+        return;
+      }
+
+      registerBtn.disabled = true;
+      registerBtn.textContent = "Creating Account...";
+
+      try {
+        const { data, error } =
+          await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+              data: {
+                full_name: fullName
+              }
+            }
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        if (data.session) {
+          showMessage(
+            "Hongera! Akaunti yako imetengenezwa na umeingia " +
+            "kwa mafanikio. Hatua inayofuata ni Student Dashboard.",
+            "success"
+          );
+
+          form.reset();
+        } else {
+          showMessage(
+            "Ombi la usajili limepokelewa. Ikiwa Supabase " +
+            "inahitaji uthibitisho wa email, fuata maelekezo " +
+            "yatakayotumwa kwenye email yako.",
+            "success"
+          );
+
+          form.reset();
+        }
+
+      } catch (error) {
+        showMessage(
+          error.message || "Usajili umeshindikana. Jaribu tena.",
+          "error"
+        );
+
+      } finally {
+        registerBtn.disabled = false;
+        registerBtn.textContent = "Create Account";
+      }
+    });
+  </script>
+
+</body>
+</html>

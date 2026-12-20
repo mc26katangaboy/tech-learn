@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Java Professional Masterclass — deep OOP and professional development path.">
+<meta name="theme-color" content="#101a35">
+<title>Java Professional Masterclass | TechLearn Tanzania</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fc;--surface:#fff;--dark:#101a35;--primary:#e76f00;--text:#18233d;--muted:#68758d;--border:#e3e9f3;--green:#12a879}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{text-decoration:none;color:inherit}
+.topbar{height:70px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20}
+.brand{font-size:20px;font-weight:800;color:var(--dark)}.brand span{color:var(--primary)}
+.topbar a:last-child{color:var(--primary);font-size:13px;font-weight:700}
+.hero{padding:65px 7%;color:white;background:linear-gradient(110deg,rgba(10,20,50,.97),rgba(180,90,0,.85)),url("https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=85") center/cover}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{color:#ffb366;font-size:11px;font-weight:800;letter-spacing:2px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:15px 0}
+.hero p{max-width:680px;color:#d4def3;font-size:15px}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-tags span{padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.12);font-size:11px}
+.progress-wrap{background:#fff;border-bottom:1px solid var(--border);padding:17px 5%}
+.progress-inner{max-width:1100px;margin:auto}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;margin-bottom:9px}
+.progress-top span:last-child{color:var(--primary)}
+.progress-track{height:8px;background:#e8edf7;border-radius:20px;overflow:hidden}
+.progress-fill{width:0;height:100%;background:linear-gradient(90deg,#e76f00,#5382a1);transition:width .35s}
+#syncStatus{font-size:11px;color:var(--muted);margin-top:10px}
+.layout{max-width:1250px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:28px}
+.sidebar{position:sticky;top:90px;align-self:start;background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;max-height:calc(100vh - 120px);overflow:auto}
+.sidebar h3{font-size:13px;margin:0 0 12px}
+.sidebar nav a{display:block;padding:9px 11px;border-radius:8px;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.sidebar nav a:hover{background:#fff3e6;color:var(--primary);font-weight:600}
+.intro-card,.lesson{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:22px}
+.lesson-number{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--primary);margin-bottom:8px}
+.lesson h2{font-size:22px;margin:0 0 14px}
+.lesson h3{font-size:16px;margin:22px 0 10px}
+.lesson p,.lesson li{font-size:14.5px;color:#3a4660}
+.lesson ul{padding-left:22px}
+.code{background:#101a35;color:#b9e8d2;border-radius:10px;padding:16px;font-family:ui-monospace,monospace;font-size:13px;overflow-x:auto;margin:14px 0;line-height:1.55;white-space:pre}
+.tip{background:#fff3e6;border-left:4px solid var(--primary);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:13.5px}
+.exercise{background:#f8fafc;border:1px dashed #c5d0e0;border-radius:10px;padding:16px;margin:18px 0}
+.complete-row{border-top:1px solid var(--border);margin-top:22px;padding-top:17px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--green);cursor:pointer}
+.complete-row input{width:19px;height:19px;accent-color:var(--green)}
+.footer{background:#101a35;color:#c0cce0;text-align:center;padding:35px 15px;font-size:12px;margin-top:40px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}}
+</style>
+</head>
+<body data-course="java" data-storage-key="techlearn_java_masterclass_progress_v1">
+<header class="topbar">
+  <a class="brand" href="index.html">Tech<span>Learn</span> Tanzania</a>
+  <a href="dashboard.html">← My Dashboard</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">JAVA PROFESSIONAL MASTERCLASS</div>
+    <h1>Deep foundations in modern Java and object-oriented design</h1>
+    <p>A rigorous path covering the language, strong typing, classes, inheritance, interfaces, collections, exceptions, packages and professional design habits expected in serious university and industry settings.</p>
+    <div class="hero-tags">
+      <span>Beginner → Professional</span>
+      <span>12 Chapters</span>
+      <span>OOP focus</span>
+      <span>Progress tracking</span>
+    </div>
+  </div>
+</section>
+
+<section class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-top"><span>Your Java progress</span><span id="progressText">0% completed</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    <div id="syncStatus">Progress is saved on this device and can sync with your account.</div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Course Map</h3>
+    <nav>
+      <a href="#chapter-1">01 • Setup & First Program</a>
+      <a href="#chapter-2">02 • Types & Operators</a>
+      <a href="#chapter-3">03 • Control Flow</a>
+      <a href="#chapter-4">04 • Methods</a>
+      <a href="#chapter-5">05 • Classes & Objects</a>
+      <a href="#chapter-6">06 • Encapsulation</a>
+      <a href="#chapter-7">07 • Inheritance</a>
+      <a href="#chapter-8">08 • Interfaces & Polymorphism</a>
+      <a href="#chapter-9">09 • Collections Framework</a>
+      <a href="#chapter-10">10 • Exceptions</a>
+      <a href="#chapter-11">11 • Packages & Design</a>
+      <a href="#chapter-12">12 • Capstone Project</a>
+    </nav>
+  </aside>
+
+  <div class="main-content">
+    <div class="intro-card">
+      <h2>How to study this masterclass</h2>
+      <p>Java rewards precision and clear structure. Type every example, compile frequently, and only mark a chapter complete when you can explain the concept and apply it in a small program of your own.</p>
+    </div>
+
+    <section class="lesson" id="chapter-1">
+      <div class="lesson-number">CHAPTER 01</div>
+      <h2>Setup and Your First Program</h2>
+      <p>Java programs are compiled to bytecode that runs on the Java Virtual Machine (JVM). This design enables portability across platforms.</p>
+      <div class="code">public class HelloTechLearn {
+    public static void main(String[] args) {
+        System.out.println("Habari, TechLearn Tanzania!");
+        System.out.println("Java mastery path started.");
+    }
+}</div>
+      <div class="tip">The <code>main</code> method is the entry point. The signature must be exact for the JVM to find it.</div>
+      <div class="exercise"><strong>Exercise</strong><p>Write and run a program that prints your name, the course title and a personal learning goal.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 1 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-2">
+      <div class="lesson-number">CHAPTER 02</div>
+      <h2>Types, Variables and Operators</h2>
+      <p>Java is statically typed: every variable has a type known at compile time. This catches many errors early.</p>
+      <div class="code">int age = 21;
+double gpa = 3.75;
+boolean active = true;
+char grade = 'A';
+String name = "Amina";
+
+System.out.println(name + " is " + age + " years old.");
+System.out.println(10 / 3);    // integer division
+System.out.println(10.0 / 3);  // floating-point</div>
+      <p>Understand the difference between primitive types and reference types. Strings are objects; equality of content uses <code>.equals()</code>, not <code>==</code>.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 2 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-3">
+      <div class="lesson-number">CHAPTER 03</div>
+      <h2>Control Flow</h2>
+      <div class="code">int score = 75;
+if (score >= 80) {
+    System.out.println("Excellent");
+} else if (score >= 60) {
+    System.out.println("Good");
+} else {
+    System.out.println("Keep practising");
+}
+
+for (int i = 1; i <= 5; i++) {
+    System.out.println("Step " + i);
+}
+
+int n = 3;
+while (n > 0) {
+    System.out.println(n);
+    n--;
+}</div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 3 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-4">
+      <div class="lesson-number">CHAPTER 04</div>
+      <h2>Methods</h2>
+      <p>Methods organise behaviour. Prefer small methods with clear names and single responsibilities.</p>
+      <div class="code">public static int add(int a, int b) {
+    return a + b;
+}
+
+public static void greet(String name) {
+    System.out.println("Habari, " + name + "!");
+}
+
+public static double average(double... values) {
+    if (values.length == 0) return 0;
+    double sum = 0;
+    for (double v : values) sum += v;
+    return sum / values.length;
+}</div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 4 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-5">
+      <div class="lesson-number">CHAPTER 05</div>
+      <h2>Classes and Objects</h2>
+      <div class="code">public class Student {
+    private String name;
+    private String track;
+
+    public Student(String name, String track) {
+        this.name = name;
+        this.track = track;
+    }
+
+    public void introduce() {
+        System.out.println(name + " studies " + track);
+    }
+
+    public String getName() {
+        return name;
+    }
+}</div>
+      <p>Objects combine state (fields) and behaviour (methods). The constructor initialises a new instance.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 5 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-6">
+      <div class="lesson-number">CHAPTER 06</div>
+      <h2>Encapsulation</h2>
+      <p>Encapsulation protects internal state and exposes a controlled interface. Use <code>private</code> fields and public getters/setters (or better, behaviour methods) when appropriate.</p>
+      <div class="tip">Good encapsulation makes future changes safer and clarifies the public contract of a class.</div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 6 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-7">
+      <div class="lesson-number">CHAPTER 07</div>
+      <h2>Inheritance</h2>
+      <p>Inheritance models “is-a” relationships and supports code reuse. Use <code>super</code> to call parent constructors and methods. Avoid deep hierarchies.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 7 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-8">
+      <div class="lesson-number">CHAPTER 08</div>
+      <h2>Interfaces and Polymorphism</h2>
+      <p>Interfaces define contracts. Classes that implement an interface promise to provide the specified methods. Polymorphism allows code to work with the interface type rather than concrete classes, increasing flexibility.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 8 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-9">
+      <div class="lesson-number">CHAPTER 09</div>
+      <h2>Collections Framework</h2>
+      <div class="code">import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+List&lt;String&gt; skills = new ArrayList<>();
+skills.add("Java");
+skills.add("SQL");
+
+Map&lt;String, Integer&gt; scores = new HashMap<>();
+scores.put("Asha", 88);
+scores.put("Baraka", 92);</div>
+      <p>Prefer interfaces (<code>List</code>, <code>Map</code>, <code>Set</code>) in method signatures so callers are not tied to a specific implementation.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 9 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-10">
+      <div class="lesson-number">CHAPTER 10</div>
+      <h2>Exceptions and Robust Code</h2>
+      <div class="code">try {
+    int result = 10 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero: " + e.getMessage());
+} finally {
+    System.out.println("Cleanup if needed");
+}</div>
+      <p>Checked exceptions force the caller to handle or declare them. Unchecked exceptions (RuntimeException and subclasses) indicate programming errors in many cases.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 10 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-11">
+      <div class="lesson-number">CHAPTER 11</div>
+      <h2>Packages and Clean Design</h2>
+      <p>Organise classes into packages by responsibility. Keep public APIs small. Favour composition over deep inheritance. Write code that other developers can read and modify with confidence.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 11 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-12">
+      <div class="lesson-number">CHAPTER 12 • CAPSTONE</div>
+      <h2>Project — Student Course Manager</h2>
+      <p>Build a console application that:</p>
+      <ul>
+        <li>Stores students and the courses they are enrolled in</li>
+        <li>Allows marking courses as completed</li>
+        <li>Prints progress reports per student</li>
+        <li>Uses classes, ArrayList/HashMap, encapsulation and clean methods</li>
+      </ul>
+      <p>This project should demonstrate solid object-oriented thinking.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 12 as completed</label>
+    </section>
+  </div>
+</div>
+
+<footer class="footer">
+  <h3>TechLearn Tanzania</h3>
+  <p>Java Professional Masterclass • Deep Mastery Path • 2026</p>
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = "techlearn_java_masterclass_progress_v1";
+  const progressText = document.getElementById("progressText");
+  const progressBar = document.getElementById("progressBar");
+  const syncStatus = document.getElementById("syncStatus");
+  const checkboxes = Array.from(document.querySelectorAll('section.lesson[id^="chapter-"] input.complete'));
+
+  function update(){
+    const total = checkboxes.length;
+    const done = checkboxes.filter(b => b.checked).length;
+    const pct = total ? Math.round(done/total*100) : 0;
+    progressText.textContent = pct + "% completed (" + done + "/" + total + " chapters)";
+    progressBar.style.width = pct + "%";
+  }
+  function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(checkboxes.map(b=>b.checked))); syncStatus.textContent="✓ Progress saved on this device."; }catch(e){} }
+  function load(){ try{ const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); checkboxes.forEach((b,i)=>{ if(typeof s[i]==="boolean") b.checked=s[i]; }); }catch(e){} update(); }
+  checkboxes.forEach(b => b.addEventListener("change", ()=>{ update(); save(); }));
+  load();
+})();
+</script>
+<script src="progress.js"></script>
+<script src="site-chrome.js"></script>
+</body>
+</html>

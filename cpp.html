@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="C++ Professional Masterclass — deep modern C++ from foundations to systems thinking.">
+<meta name="theme-color" content="#101a35">
+<title>C++ Professional Masterclass | TechLearn Tanzania</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fc;--surface:#fff;--dark:#101a35;--primary:#00599C;--text:#18233d;--muted:#68758d;--border:#e3e9f3;--green:#12a879}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{text-decoration:none;color:inherit}
+.topbar{height:70px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20}
+.brand{font-size:20px;font-weight:800;color:var(--dark)}.brand span{color:var(--primary)}
+.topbar a:last-child{color:var(--primary);font-size:13px;font-weight:700}
+.hero{padding:65px 7%;color:white;background:linear-gradient(110deg,rgba(10,20,50,.97),rgba(0,89,156,.9)),url("https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1600&q=85") center/cover}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{color:#7ec8ff;font-size:11px;font-weight:800;letter-spacing:2px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:15px 0}
+.hero p{max-width:680px;color:#d4def3;font-size:15px}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-tags span{padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.12);font-size:11px}
+.progress-wrap{background:#fff;border-bottom:1px solid var(--border);padding:17px 5%}
+.progress-inner{max-width:1100px;margin:auto}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;margin-bottom:9px}
+.progress-top span:last-child{color:var(--primary)}
+.progress-track{height:8px;background:#e8edf7;border-radius:20px;overflow:hidden}
+.progress-fill{width:0;height:100%;background:linear-gradient(90deg,#00599C,#004482);transition:width .35s}
+#syncStatus{font-size:11px;color:var(--muted);margin-top:10px}
+.layout{max-width:1250px;margin:30px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:28px}
+.sidebar{position:sticky;top:90px;align-self:start;background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;max-height:calc(100vh - 120px);overflow:auto}
+.sidebar h3{font-size:13px;margin:0 0 12px}
+.sidebar nav a{display:block;padding:9px 11px;border-radius:8px;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.sidebar nav a:hover{background:#e6f1fa;color:var(--primary);font-weight:600}
+.intro-card,.lesson{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:22px}
+.lesson-number{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--primary);margin-bottom:8px}
+.lesson h2{font-size:22px;margin:0 0 14px}
+.lesson h3{font-size:16px;margin:22px 0 10px}
+.lesson p,.lesson li{font-size:14.5px;color:#3a4660}
+.lesson ul{padding-left:22px}
+.code{background:#101a35;color:#b9e8d2;border-radius:10px;padding:16px;font-family:ui-monospace,monospace;font-size:13px;overflow-x:auto;margin:14px 0;line-height:1.55;white-space:pre}
+.tip{background:#e6f1fa;border-left:4px solid var(--primary);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:13.5px}
+.warning{background:#fff8f0;border-left:4px solid #e67e22;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:13.5px}
+.exercise{background:#f8fafc;border:1px dashed #c5d0e0;border-radius:10px;padding:16px;margin:18px 0}
+.complete-row{border-top:1px solid var(--border);margin-top:22px;padding-top:17px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--green);cursor:pointer}
+.complete-row input{width:19px;height:19px;accent-color:var(--green)}
+.footer{background:#101a35;color:#c0cce0;text-align:center;padding:35px 15px;font-size:12px;margin-top:40px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}}
+</style>
+</head>
+<body data-course="cpp" data-storage-key="techlearn_cpp_masterclass_progress_v1">
+<header class="topbar">
+  <a class="brand" href="index.html">Tech<span>Learn</span> Tanzania</a>
+  <a href="dashboard.html">← My Dashboard</a>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">C++ PROFESSIONAL MASTERCLASS</div>
+    <h1>Modern C++ from foundations to systems-level thinking</h1>
+    <p>A deep path covering the language, memory model, classes, RAII, the Standard Library, templates and the performance-oriented mindset required for serious C++ work. Suitable as a rigorous introduction aligned with strong academic and industry expectations.</p>
+    <div class="hero-tags">
+      <span>Beginner → Professional</span>
+      <span>12 Chapters</span>
+      <span>Modern C++</span>
+      <span>Progress tracking</span>
+    </div>
+  </div>
+</section>
+
+<section class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-top"><span>Your C++ progress</span><span id="progressText">0% completed</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    <div id="syncStatus">Progress is saved on this device and can sync with your account.</div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>Course Map</h3>
+    <nav>
+      <a href="#chapter-1">01 • First Program</a>
+      <a href="#chapter-2">02 • Types & Memory Basics</a>
+      <a href="#chapter-3">03 • Control Flow</a>
+      <a href="#chapter-4">04 • Functions</a>
+      <a href="#chapter-5">05 • Pointers & References</a>
+      <a href="#chapter-6">06 • Classes & RAII</a>
+      <a href="#chapter-7">07 • The Standard Library</a>
+      <a href="#chapter-8">08 • Templates</a>
+      <a href="#chapter-9">09 • Modern C++ Features</a>
+      <a href="#chapter-10">10 • Error Handling</a>
+      <a href="#chapter-11">11 • Performance Mindset</a>
+      <a href="#chapter-12">12 • Capstone Project</a>
+    </nav>
+  </aside>
+
+  <div class="main-content">
+    <div class="intro-card">
+      <h2>Why C++ still matters</h2>
+      <p>C++ is used in operating systems, browsers, game engines, databases, trading systems and high-performance libraries. Learning it trains you to think carefully about resources, lifetime and cost — skills that transfer even when you later work in higher-level languages.</p>
+    </div>
+
+    <section class="lesson" id="chapter-1">
+      <div class="lesson-number">CHAPTER 01</div>
+      <h2>Your First C++ Program</h2>
+      <div class="code">#include &lt;iostream&gt;
+
+int main() {
+    std::cout << "Habari, TechLearn Tanzania!" << std::endl;
+    std::cout << "C++ mastery path started." << std::endl;
+    return 0;
+}</div>
+      <p><code>main</code> is the entry point. Returning 0 conventionally signals successful execution. Prefer <code>std::cout</code> over older C-style I/O for type safety and consistency with the Standard Library.</p>
+      <div class="exercise"><strong>Exercise</strong><p>Compile and run a program that prints your name and the year you began learning C++. Use a recent compiler (g++, clang++ or MSVC) with at least C++17 support.</p></div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 1 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-2">
+      <div class="lesson-number">CHAPTER 02</div>
+      <h2>Types, Variables and Basic Memory Ideas</h2>
+      <div class="code">int age = 20;
+double pi = 3.14159;
+char grade = 'A';
+bool ready = true;
+
+std::cout << "Size of int: " << sizeof(int) << " bytes\n";
+std::cout << "Size of double: " << sizeof(double) << " bytes\n";</div>
+      <p>In C++ you frequently care about size, alignment, lifetime and ownership. Understanding that variables occupy memory and that types describe both value and operations is foundational.</p>
+      <div class="warning"><strong>Important:</strong> Uninitialised variables of built-in types have indeterminate values. Always initialise.</div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 2 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-3">
+      <div class="lesson-number">CHAPTER 03</div>
+      <h2>Control Flow</h2>
+      <div class="code">for (int i = 0; i < 5; ++i) {
+    std::cout << i << " ";
+}
+std::cout << "\n";
+
+int n = 3;
+while (n > 0) {
+    std::cout << n-- << " ";
+}</div>
+      <p>Prefer pre-increment (<code>++i</code>) in generic code when the difference matters; for built-in types the compiler usually optimises both. Range-based for loops (covered later with the STL) are often clearer for containers.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 3 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-4">
+      <div class="lesson-number">CHAPTER 04</div>
+      <h2>Functions</h2>
+      <div class="code">int add(int a, int b) {
+    return a + b;
+}
+
+void greet(const std::string& name) {
+    std::cout << "Hello, " << name << std::endl;
+}
+
+// Pass by const reference to avoid unnecessary copies
+void print_vector(const std::vector&lt;int&gt;& v);</div>
+      <div class="tip">Prefer passing large objects by <code>const</code> reference. Pass small types (int, double, pointers) by value.</div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 4 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-5">
+      <div class="lesson-number">CHAPTER 05</div>
+      <h2>Pointers and References</h2>
+      <p>A reference is an alias for an existing object. A pointer holds an address. References cannot be null and cannot be reseated; pointers can.</p>
+      <div class="code">int x = 10;
+int& ref = x;      // reference — must be initialised
+int* ptr = &x;     // pointer to x
+
+std::cout << ref << " " << *ptr << std::endl;
+*ptr = 20;
+std::cout << x << std::endl;  // 20</div>
+      <div class="warning">Raw owning pointers are a frequent source of bugs. Prefer smart pointers and RAII (next chapters) for ownership.</div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 5 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-6">
+      <div class="lesson-number">CHAPTER 06</div>
+      <h2>Classes and RAII</h2>
+      <div class="code">class Student {
+private:
+    std::string name_;
+public:
+    explicit Student(std::string name) : name_(std::move(name)) {}
+    void introduce() const {
+        std::cout << "I am " << name_ << std::endl;
+    }
+    const std::string& name() const { return name_; }
+};</div>
+      <p><strong>RAII (Resource Acquisition Is Initialization)</strong> is one of the most important C++ idioms: bind the lifetime of a resource (memory, file handle, lock) to the lifetime of an object. When the object is destroyed, the resource is released automatically.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 6 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-7">
+      <div class="lesson-number">CHAPTER 07</div>
+      <h2>The Standard Library Containers and Algorithms</h2>
+      <div class="code">#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+
+std::vector&lt;std::string&gt; skills = {"C++", "Algorithms"};
+skills.push_back("Systems");
+
+std::sort(skills.begin(), skills.end());
+for (const auto& s : skills) {
+    std::cout << s << "\n";
+}</div>
+      <p>Prefer <code>std::vector</code>, <code>std::string</code>, <code>std::map</code> / <code>std::unordered_map</code> and the algorithms header before writing your own containers or loops when a standard algorithm expresses the intent clearly.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 7 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-8">
+      <div class="lesson-number">CHAPTER 08</div>
+      <h2>Templates and Generic Programming</h2>
+      <p>Templates enable writing functions and classes that work with many types while preserving type safety and performance (compile-time polymorphism).</p>
+      <div class="code">template&lt;typename T&gt;
+T maximum(T a, T b) {
+    return (a > b) ? a : b;
+}
+
+// Works for int, double, and any type that supports operator&gt;</div>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 8 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-9">
+      <div class="lesson-number">CHAPTER 09</div>
+      <h2>Modern C++ Essentials</h2>
+      <ul>
+        <li><code>auto</code> and type deduction</li>
+        <li>Range-based for</li>
+        <li>Smart pointers: <code>std::unique_ptr</code>, <code>std::shared_ptr</code></li>
+        <li>Move semantics and <code>std::move</code></li>
+        <li>Lambda expressions</li>
+        <li>Optional, variant and other utility types (C++17+)</li>
+      </ul>
+      <p>Modern C++ emphasises safer resource management and clearer expression of intent compared with older styles that relied heavily on raw new/delete.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 9 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-10">
+      <div class="lesson-number">CHAPTER 10</div>
+      <h2>Error Handling</h2>
+      <p>C++ supports exceptions, error codes and, in modern code, types such as <code>std::optional</code> and <code>std::expected</code> (C++23). Choose the mechanism that best matches the failure mode and the surrounding codebase.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 10 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-11">
+      <div class="lesson-number">CHAPTER 11</div>
+      <h2>Performance Mindset</h2>
+      <p>Measure before optimising. Understand asymptotic complexity, cache behaviour and the cost of allocations. Prefer algorithms and data structures that express the problem clearly; optimise hot paths only when profiling shows they matter.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 11 as completed</label>
+    </section>
+
+    <section class="lesson" id="chapter-12">
+      <div class="lesson-number">CHAPTER 12 • CAPSTONE</div>
+      <h2>Project — Simple Gradebook</h2>
+      <p>Build a console gradebook that:</p>
+      <ul>
+        <li>Stores student names and scores (use <code>std::vector</code> of a small struct or class)</li>
+        <li>Computes averages and finds top performers</li>
+        <li>Prints a sorted report</li>
+        <li>Demonstrates clean classes, const-correctness and use of the Standard Library</li>
+      </ul>
+      <p>Focus on correct resource handling and readable structure rather than unnecessary features.</p>
+      <label class="complete-row"><input class="complete" type="checkbox"> Mark Chapter 12 as completed</label>
+    </section>
+  </div>
+</div>
+
+<footer class="footer">
+  <h3>TechLearn Tanzania</h3>
+  <p>C++ Professional Masterclass • Deep Mastery Path • 2026</p>
+</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = "techlearn_cpp_masterclass_progress_v1";
+  const progressText = document.getElementById("progressText");
+  const progressBar = document.getElementById("progressBar");
+  const syncStatus = document.getElementById("syncStatus");
+  const checkboxes = Array.from(document.querySelectorAll('section.lesson[id^="chapter-"] input.complete'));
+
+  function update(){
+    const total = checkboxes.length;
+    const done = checkboxes.filter(b => b.checked).length;
+    const pct = total ? Math.round(done/total*100) : 0;
+    progressText.textContent = pct + "% completed (" + done + "/" + total + " chapters)";
+    progressBar.style.width = pct + "%";
+  }
+  function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(checkboxes.map(b=>b.checked))); syncStatus.textContent="✓ Progress saved on this device."; }catch(e){} }
+  function load(){ try{ const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"); checkboxes.forEach((b,i)=>{ if(typeof s[i]==="boolean") b.checked=s[i]; }); }catch(e){} update(); }
+  checkboxes.forEach(b => b.addEventListener("change", ()=>{ update(); save(); }));
+  load();
+})();
+</script>
+<script src="progress.js"></script>
+<script src="site-chrome.js"></script>
+</body>
+</html>

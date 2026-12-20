@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login to TechLearn Tanzania and continue your programming journey.">
+  <meta name="theme-color" content="#101a35">
+  <title>Login | TechLearn Tanzania</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #263d75, transparent 40%),
+        linear-gradient(135deg, #0b1228, #101a35 60%, #172b50);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 15px;
+    }
+
+    .container { width: 100%; max-width: 470px; }
+
+    .brand { text-align: center; margin-bottom: 25px; }
+
+    .brand-icon {
+      width: 58px; height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #00d4ff, #536dfe);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 27px; font-weight: bold; color: #07152c;
+    }
+
+    .brand h1 { font-size: 27px; letter-spacing: 0.5px; }
+    .brand h1 span { color: #00d4ff; }
+    .brand p { color: #aab8d4; font-size: 14px; margin-top: 6px; }
+
+    .login-card {
+      background: rgba(16, 30, 58, 0.92);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .login-card h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aab8d4;
+      font-size: 13px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #dce6fa;
+      margin-bottom: 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 10px;
+      border: 1px solid #344568;
+      outline: none;
+      background: #111e3a;
+      color: #fff;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #00d4ff;
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.12);
+    }
+
+    input::placeholder { color: #71809e; }
+
+    .login-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #00d4ff, #536dfe);
+      color: #07152c;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 7px;
+      transition: 0.2s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,212,255,0.2);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 17px;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      display: block;
+      background: rgba(20,184,110,0.13);
+      border: 1px solid #159b67;
+      color: #8ff0c2;
+    }
+
+    .message.error {
+      display: block;
+      background: rgba(255,70,70,0.12);
+      border: 1px solid #bd4545;
+      color: #ffaaaa;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 22px;
+      color: #aab8d4;
+      font-size: 14px;
+    }
+
+    .register-link a, .back-link {
+      color: #00d4ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 23px;
+      font-size: 13px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #71809e;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 25px 19px; }
+      .brand h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="brand">
+      <div class="brand-icon">T</div>
+      <h1>TechLearn <span>Tanzania</span></h1>
+      <p>Learn Today. Build Tomorrow.</p>
+    </header>
+
+    <section class="login-card">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">
+        Sign in to continue your courses, track progress and access your dashboard.
+      </p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="example@email.com" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+      </form>
+
+      <p class="register-link">
+        New here?
+        <a href="register.html">Create an account</a>
+      </p>
+    </section>
+
+    <a href="index.html" class="back-link">← Back to Homepage</a>
+
+    <footer class="footer">
+      © 2026 TechLearn Tanzania. All Rights Reserved.
+    </footer>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://afwsnowjrpbpffnseprd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_grF95_eRB6wMTDqsT1qXkg_PgRgm9dm";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL.trim(),
+      SUPABASE_ANON_KEY.trim()
+    );
+
+    const form = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      message.className = "message";
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing in...";
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+        if (error) throw error;
+
+        showMessage("Welcome back! Redirecting to your dashboard...", "success");
+        form.reset();
+
+        setTimeout(function() {
+          window.location.href = "dashboard.html";
+        }, 900);
+
+      } catch (error) {
+        showMessage(error.message || "Login failed. Check your email and password.", "error");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In";
+      }
+    });
+  </script>
+</body>
+</html>
